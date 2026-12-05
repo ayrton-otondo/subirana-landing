@@ -1,0 +1,25 @@
+.DS_Store
+.claude/
+.impeccable/
+PRODUCT.md
+__frame.html
+
+# Recursos que la página ya no usa (se conservan en local)
+assets/fonts/albert-sans-latin-ext.woff2
+assets/fonts/albert-sans-latin.woff2
+assets/fonts/inter-latin-ext.woff2
+assets/fonts/inter-latin.woff2
+assets/fonts/marcellus-400-latin-ext.woff2
+assets/fonts/marcellus-400-latin.woff2
+assets/fonts/outfit-latin-ext.woff2
+assets/fonts/outfit-latin.woff2
+assets/fonts/playfair-display-latin-ext.woff2
+assets/fonts/playfair-display-latin.woff2
+assets/photos/equipo.webp
+assets/photos/hero.webp
+assets/photos/linkedin.webp
+assets/photos/materia-civil.webp
+assets/photos/materia-constitucional.webp
+assets/photos/materia-familiar.webp
+assets/photos/materia-laboral.webp
+assets/photos/materia-penal.webp

@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Subirana & Asociados — comportamiento de la página
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   ÚNICO LUGAR donde se cambia el número de WhatsApp.
+   Formato internacional, solo dígitos, sin "+" ni espacios.
+   Ejemplo para Bolivia: "59171234567"
+   Mientras esté vacío, los botones abren WhatsApp con el mensaje listo para
+   elegir contacto, y la página muestra los avisos de "por confirmar".
+   --------------------------------------------------------------------------- */
+const WHATSAPP_NUMBER = "";
+
+(function () {
+  "use strict";
+
+  var configured = /^\d{8,15}$/.test(WHATSAPP_NUMBER);
+
+  function waUrl(text) {
+    var base = "https://wa.me/" + (configured ? WHATSAPP_NUMBER : "");
+    return text ? base + "?text=" + encodeURIComponent(text) : base;
+  }
+
+  /* --- Estado según número confirmado ------------------------------------- */
+  document.querySelectorAll("[data-when-unconfigured]").forEach(function (el) { el.hidden = configured; });
+  document.querySelectorAll("[data-when-configured]").forEach(function (el) { el.hidden = !configured; });
+
+  document.querySelectorAll("[data-wa-display]").forEach(function (el) {
+    if (configured) {
+      // Presentación simple: +591 7123 4567 → "+" + dígitos agrupados de a 4 desde el final
+      el.textContent = "+" + WHATSAPP_NUMBER.replace(/(\d{3})(\d+)/, function (_, cc, rest) {
+        return cc + " " + rest.replace(/(\d{4})(?=\d)/g, "$1 ");
+      });
+    }
+  });
+
+  /* --- Todos los CTA llevan a WhatsApp ----------------------------------- */
+  document.querySelectorAll("a[data-wa]").forEach(function (a) {
+    a.href = waUrl(a.getAttribute("data-wa-text") || "");
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  /* --- Formulario: arma el mensaje y abre WhatsApp (sin backend) ----------- */
+  var form = document.getElementById("solicitud");
+  if (form) {
+    var nameInput = form.elements.nombre;
+    var nameError = document.getElementById("nombre-error");
+
+    nameInput.addEventListener("input", function () {
+      if (nameInput.value.trim()) {
+        nameInput.removeAttribute("aria-invalid");
+        nameError.hidden = true;
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = nameInput.value.trim();
+      var query = form.elements.consulta.value.trim();
+
+      if (!name) {
+        nameInput.setAttribute("aria-invalid", "true");
+        nameError.hidden = false;
+        nameInput.focus();
+        return;
+      }
+
+      var message = "Hola, soy " + name + ". Quisiera agendar una consulta general." +
+        (query ? "\n\nMi consulta: " + query : "");
+      // Un enlace real con target="_blank" se abre en más contextos que window.open
+      // (visores embebidos, bloqueadores de ventanas emergentes).
+      var link = document.createElement("a");
+      link.href = waUrl(message);
+      link.target = "_blank";
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+  }
+
+  /* --- Header: vidrio al desplazarse -------------------------------------- */
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var ticking = false;
+    function updateHeader() {
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateHeader); }
+    }, { passive: true });
+    updateHeader();
+  }
+
+  /* --- Menú móvil -------------------------------------------------------- */
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("menu");
+  if (toggle && nav) {
+    function setMenu(open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    }
+    toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenu(false); toggle.focus(); }
+    });
+    window.matchMedia("(min-width: 62em)").addEventListener("change", function () { setMenu(false); });
+  }
+
+  /* --- "Lo que explicamos": pestañas por tema ------------------------------- */
+  var topics = document.querySelector("[data-tabs]");
+  if (topics) {
+    var panels = Array.prototype.slice.call(topics.querySelectorAll(".topic"));
+    var tablist = document.createElement("div");
+    tablist.className = "tablist";
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-label", "Temas");
+
+    var tabs = panels.map(function (panel, i) {
+      var heading = panel.querySelector("h3");
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "tab";
+      tab.id = "tab-" + i;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "panel-" + i);
+      tab.textContent = heading.textContent;
+      var num = document.createElement("sup");          // índice tipo "01", "02"
+      num.setAttribute("aria-hidden", "true");
+      num.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+      tab.appendChild(num);
+      panel.id = "panel-" + i;
+      tablist.appendChild(tab);
+      return tab;
+    });
+    topics.insertBefore(tablist, topics.firstChild);
+
+    // Indicador de vidrio que se desliza bajo la pestaña activa
+    function moveThumb() {
+      var active = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0];
+      if (!active) return;
+      tablist.style.setProperty("--thumb-x", active.offsetLeft + "px");
+      tablist.style.setProperty("--thumb-w", active.offsetWidth + "px");
+      tablist.classList.add("has-thumb");
+    }
+    window.addEventListener("resize", moveThumb);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
+
+    function select(index, focus) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+        if (on) {
+          var count = document.querySelector("[data-post-count]");
+          if (count) { var n = panels[i].querySelectorAll("li").length; count.textContent = n + (n === 1 ? " publicación" : " publicaciones"); }
+        }
+        if (on && focus) tab.focus();
+      });
+      moveThumb();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(i, false); });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next !== null) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Pestañas en todos los tamaños (segmento tipo píldora). Sin JS, ambos grupos se ven apilados.
+    topics.classList.add("is-tabbed");
+    panels.forEach(function (p, i) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "tab-" + i); });
+    select(0, false);
+  }
+
+  /* --- Ubicación ---------------------------------------------------------------
+     1) Si el entorno bloquea el mapa de Google (política de seguridad), muestra la imagen propia.
+     2) Estado "Abierto ahora / Cerrado ahora" con la hora de Bolivia.
+     PENDIENTE: HOURS son provisorios (copiados de kabero.org); deben coincidir con la tabla del HTML. */
+  var mapEmbed = document.querySelector(".map-embed");
+  var mapStatic = document.querySelector(".map-static");
+  if (mapEmbed && mapStatic) {
+    var useStatic = function () { mapStatic.hidden = false; mapEmbed.remove(); };
+    /* Dentro de otro sitio (p. ej. una vista previa embebida) el visor bloquea
+       el mapa de Google sin avisar a esta página: ahí se usa la imagen propia.
+       En el dominio real la página no va enmarcada y se ve el mapa interactivo. */
+    var framed = false;
+    try { framed = window.self !== window.top; } catch (err) { framed = true; }
+    if (framed) useStatic();
+    document.addEventListener("securitypolicyviolation", function (e) {
+      if (/google\./.test(e.blockedURI || "") && mapEmbed.isConnected) useStatic();
+    });
+  }
+
+  var HOURS = {
+    Mon: [["08:00", "16:00"]],
+    Tue: [["09:00", "13:00"], ["15:00", "19:00"]],
+    Wed: [["08:00", "16:00"]],
+    Thu: [["09:00", "13:00"], ["15:00", "19:00"]],
+    Fri: [["08:00", "16:00"]],
+    Sat: [["09:00", "13:00"]],
+    Sun: []
+  };
+  var statusEl = document.querySelector("[data-open-status]");
+  if (statusEl && window.Intl) {
+    var toMin = function (t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; };
+    var dayRows = document.querySelectorAll(".map-rows > div");
+    var order = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var updateStatus = function () {
+      var parts = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/La_Paz", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })
+        .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+      var now = (+parts.hour % 24) * 60 + +parts.minute;
+      var open = (HOURS[parts.weekday] || []).some(function (r) { return now >= toMin(r[0]) && now < toMin(r[1]); });
+      statusEl.textContent = open ? "Abierto ahora" : "Cerrado ahora";
+      statusEl.classList.toggle("is-open", open);
+      statusEl.hidden = false;
+      dayRows.forEach(function (row, i) { row.classList.toggle("is-today", order[i] === parts.weekday); });
+    };
+    updateStatus();
+    setInterval(updateStatus, 60000);
+  }
+
+  /* --- Materias: la tarjeta señalada se abre (escritorio ancho) ------------ */
+  var areaCards = Array.prototype.slice.call(document.querySelectorAll(".area"));
+  if (areaCards.length) {
+    var openArea = function (card) {
+      areaCards.forEach(function (c) { c.classList.toggle("is-open", c === card); });
+    };
+    areaCards.forEach(function (card) {
+      // pointermove y no mouseenter: al ensancharse una tarjeta las otras se corren bajo
+      // el cursor quieto; solo se abre la que el puntero recorre de verdad.
+      var timer = null;
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || card.classList.contains("is-open")) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () { openArea(card); }, 25);
+      });
+      card.addEventListener("pointerleave", function () { clearTimeout(timer); });
+      card.addEventListener("focusin", function () { openArea(card); });
+    });
+    openArea(areaCards[0]);
+  }
+
+  /* --- Fichas de los socios (panel modal) -----------------------------------
+     Usa <dialog> nativo: foco atrapado, Escape y devolución del foco.
+     Cierre animado; en celular la manija se arrastra hacia abajo para cerrar. */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var isPhone = window.matchMedia("(max-width: 47.99em)");
+
+  function finishClose(sheet) {
+    var panel = sheet.querySelector(".sheet-panel");
+    sheet.classList.remove("is-closing", "is-expanded", "is-scrolled");
+    panel.style.transition = ""; panel.style.transform = ""; panel.style.animation = "";
+    if (sheet.open) sheet.close();
+  }
+
+  function closeSheet(sheet, fromDrag) {
+    if (!sheet.open || sheet.classList.contains("is-closing")) return;
+    var panel = sheet.querySelector(".sheet-panel");
+    if (reduceMotion.matches) { sheet.classList.add("is-closing"); setTimeout(function () { finishClose(sheet); }, 200); return; }
+    if (fromDrag) {
+      // Sigue desde donde quedó el dedo hasta salir por abajo
+      panel.style.animation = "none";
+      panel.style.transition = "transform .35s cubic-bezier(.32, .72, 0, 1)";
+      requestAnimationFrame(function () { panel.style.transform = "translateY(100%)"; });
+    }
+    sheet.classList.add("is-closing");
+    setTimeout(function () { finishClose(sheet); }, fromDrag ? 360 : 400);
+  }
+
+  document.querySelectorAll("dialog.sheet").forEach(function (sheet) {
+    var panel = sheet.querySelector(".sheet-panel");
+    sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeSheet(sheet); });
+    sheet.addEventListener("close", function () { document.documentElement.classList.remove("sheet-lock"); });
+    sheet.querySelectorAll("[data-sheet-close]").forEach(function (el) {
+      el.addEventListener("click", function () { closeSheet(sheet); });
+    });
+
+    // Celular: al desplazar el contenido hacia arriba, la hoja crece a pantalla completa
+    var body = sheet.querySelector(".sheet-body");
+    var SNAP = "transform .35s cubic-bezier(.32, .72, 0, 1), max-height .45s cubic-bezier(.32, .72, 0, 1), border-radius .45s cubic-bezier(.32, .72, 0, 1)";
+    function expand() { if (isPhone.matches) sheet.classList.add("is-expanded"); }
+    // Los controles en vidrio pasan a claro cuando la portada ya quedó atrás
+    var cover = sheet.querySelector(".sheet-cover");
+    body.addEventListener("scroll", function () {
+      if (body.scrollTop > 8) expand();
+      sheet.classList.toggle("is-scrolled", body.scrollTop > cover.offsetHeight - 64);
+    }, { passive: true });
+
+    // Arrastrar la manija (celular): abajo cierra, arriba expande
+    var grab = sheet.querySelector(".sheet-grab");
+    var startY = 0, lastY = 0, lastT = 0, velocity = 0, dragging = false;
+    grab.addEventListener("pointerdown", function (e) {
+      if (!isPhone.matches) return;
+      dragging = true; startY = lastY = e.clientY; lastT = e.timeStamp; velocity = 0;
+      panel.style.animation = "none"; panel.style.transition = "none";
+      grab.setPointerCapture(e.pointerId);
+    });
+    grab.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dy = Math.max(0, e.clientY - startY);
+      var dt = Math.max(1, e.timeStamp - lastT);
+      velocity = (e.clientY - lastY) / dt; lastY = e.clientY; lastT = e.timeStamp;
+      if (e.clientY - startY < -40) {           // arrastre hacia arriba: crece y termina el gesto
+        dragging = false; panel.style.transition = SNAP; panel.style.transform = ""; expand(); return;
+      }
+      panel.style.transform = "translateY(" + dy + "px)";
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      var dy = Math.max(0, lastY - startY);
+      if (dy > panel.offsetHeight * 0.25 || velocity > 0.5) { closeSheet(sheet, true); return; }
+      panel.style.transition = SNAP;
+      panel.style.transform = "";
+    }
+    grab.addEventListener("pointerup", endDrag);
+    grab.addEventListener("pointercancel", endDrag);
+  });
+
+  // Toda la tarjeta del socio abre su ficha (el botón flecha sigue siendo el control accesible)
+  document.querySelectorAll(".partner").forEach(function (card) {
+    var btn = card.querySelector(".partner-open");
+    if (!btn) return;
+    card.addEventListener("click", function (e) {
+      if (e.target.closest(".partner-open")) return;
+      if (window.getSelection && String(window.getSelection())) return;   // no abrir al seleccionar texto
+      btn.click();
+    });
+  });
+
+  document.querySelectorAll("[data-sheet]").forEach(function (btn) {
+    var sheet = document.getElementById(btn.getAttribute("data-sheet"));
+    if (!sheet || typeof sheet.showModal !== "function") return;
+    btn.setAttribute("aria-controls", sheet.id);
+    btn.addEventListener("click", function () {
+      sheet.classList.remove("is-closing");
+      document.documentElement.classList.add("sheet-lock");
+      sheet.showModal();
+      sheet.querySelector(".sheet-body").scrollTop = 0;
+      sheet.querySelector(".sheet-close").focus();
+    });
+  });
+
+})();
