@@ -396,8 +396,14 @@ const WHATSAPP_NUMBER = "";
     function expand() { if (isPhone.matches) sheet.classList.add("is-expanded"); }
     // Los controles en vidrio pasan a claro cuando la portada ya quedó atrás
     var cover = sheet.querySelector(".sheet-cover");
+    // Solo crece cuando la persona desplaza la ficha, nunca al abrirla
+    var userScroll = false;
+    ["touchmove", "wheel"].forEach(function (ev) {
+      body.addEventListener(ev, function () { userScroll = true; }, { passive: true });
+    });
+    sheet.addEventListener("close", function () { userScroll = false; });
     body.addEventListener("scroll", function () {
-      if (body.scrollTop > 8) expand();
+      if (userScroll && body.scrollTop > 8) expand();
       sheet.classList.toggle("is-scrolled", body.scrollTop > cover.offsetHeight - 64);
     }, { passive: true });
 

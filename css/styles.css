@@ -561,14 +561,14 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .sheet.is-closing .sheet-scrim { animation: sheet-fade-out .4s ease forwards; }
 .sheet-panel {
   position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; flex-direction: column; height: 92vh;   /* alto fijo en vh: no cambia cuando la barra del navegador aparece o se oculta */
+  display: flex; flex-direction: column; height: 92%;   /* 92 % del área visible real, como antes: con 92vh en iOS la hoja quedaba más alta que la pantalla y escondía la X y Agendar */
   background: #fff; border-radius: 22px 22px 0 0; overflow: hidden;
   box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .5);
   animation: sheet-up .5s var(--sheet-ease) both;
   transition: height .45s var(--sheet-ease), border-radius .45s var(--sheet-ease);
 }
 /* Celular: al desplazar el contenido hacia arriba la hoja crece a pantalla completa */
-.sheet.is-expanded .sheet-panel { height: 100vh; height: 100dvh; border-radius: 0; }
+.sheet.is-expanded .sheet-panel { height: 100%; border-radius: 0; }
 .sheet.is-expanded .sheet-close, .sheet.is-expanded .sheet-book { top: calc(30px + env(safe-area-inset-top, 0px)); }
 .sheet.is-expanded .sheet-grab { top: env(safe-area-inset-top, 0px); }
 .sheet.is-expanded .sheet-cover { padding-top: calc(38px + env(safe-area-inset-top, 0px)); }
