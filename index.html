@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/hero-dama-justicia.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=34">
+  <link rel="stylesheet" href="css/styles.css?v=37">
 
   <script type="application/ld+json">
   {
@@ -67,8 +67,8 @@
 
       <nav class="site-nav" id="menu" aria-label="Principal">
         <ul>
-          <li><a href="#materias">Materias</a></li>
           <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#materias">Materias</a></li>
           <li><a href="#socios">Socios</a></li>
           <li><a href="#explicamos">Publicaciones</a></li>
           <li><a href="#ubicacion">Ubicación</a></li>
@@ -125,7 +125,27 @@
       </div>
     </section>
 
-    <!-- 2. MATERIAS DE LITIGIO -->
+    <!-- 2. SOBRE NOSOTROS -->
+    <section class="section" id="nosotros" aria-labelledby="nosotros-title">
+      <div class="wrap about">
+        <div class="about-top">
+          <h2 id="nosotros-title"><span class="is-mute">Un estudio de</span> litigio <span class="is-mute">en</span> Santa Cruz de la Sierra<i>.</i></h2>
+          <div class="about-copy">
+            <!-- PENDIENTE: el cliente puede sumar la historia del estudio (año de fundación, origen). Este párrafo solo usa datos ya aprobados. -->
+            <p class="about-lede">SUBIRANA &amp; ASOCIADOS es un estudio jurídico dedicado al litigio en materia penal, civil, laboral, familiar y constitucional. Sus socios atienden cada caso de forma directa, junto a un equipo de abogados.</p>
+            <p class="split-note about-note"><span class="split-mark" aria-hidden="true">“</span>Trabajo con excelencia. <span class="is-mute">Seguimiento responsable. Una asesoría que brinde tranquilidad.</span></p>
+          </div>
+        </div>
+        <dl class="about-stats">
+          <div class="about-stat"><dt><i>+</i><span class="count" data-count="20" aria-hidden="true">20</span><span class="visually-hidden">20</span></dt><dd>años de ejercicio</dd></div>
+          <div class="about-stat"><dt><span class="count" data-count="5" aria-hidden="true">5</span><span class="visually-hidden">5</span></dt><dd>materias de litigio</dd></div>
+          <div class="about-stat"><dt><span class="count" data-count="3" aria-hidden="true">3</span><span class="visually-hidden">3</span></dt><dd>socios titulares</dd></div>
+          <div class="about-stat"><dt><span class="count" data-count="7" aria-hidden="true">7</span><span class="visually-hidden">7</span></dt><dd>abogados en el estudio</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3. MATERIAS DE LITIGIO -->
     <section class="section" id="materias" aria-labelledby="materias-title">
       <div class="wrap">
         <div class="section-head">
@@ -180,26 +200,6 @@
             </div>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- 3. SOBRE NOSOTROS -->
-    <section class="section" id="nosotros" aria-labelledby="nosotros-title">
-      <div class="wrap about">
-        <div class="about-top">
-          <h2 id="nosotros-title"><span class="is-mute">Un estudio de</span> litigio <span class="is-mute">en</span> Santa Cruz de la Sierra<i>.</i></h2>
-          <div class="about-copy">
-            <!-- PENDIENTE: el cliente puede sumar la historia del estudio (año de fundación, origen). Este párrafo solo usa datos ya aprobados. -->
-            <p class="about-lede">SUBIRANA &amp; ASOCIADOS es un estudio jurídico dedicado al litigio en materia penal, civil, laboral, familiar y constitucional. Sus socios atienden cada caso de forma directa, junto a un equipo de abogados.</p>
-            <p class="split-note about-note"><span class="split-mark" aria-hidden="true">“</span>Trabajo con excelencia. <span class="is-mute">Seguimiento responsable. Una asesoría que brinde tranquilidad.</span></p>
-          </div>
-        </div>
-        <dl class="about-stats">
-          <div class="about-stat"><dt><i>+</i><span class="count" data-count="20" aria-hidden="true">20</span><span class="visually-hidden">20</span></dt><dd>años de ejercicio</dd></div>
-          <div class="about-stat"><dt><span class="count" data-count="5" aria-hidden="true">5</span><span class="visually-hidden">5</span></dt><dd>materias de litigio</dd></div>
-          <div class="about-stat"><dt><span class="count" data-count="3" aria-hidden="true">3</span><span class="visually-hidden">3</span></dt><dd>socios titulares</dd></div>
-          <div class="about-stat"><dt><span class="count" data-count="7" aria-hidden="true">7</span><span class="visually-hidden">7</span></dt><dd>abogados en el estudio</dd></div>
-        </dl>
       </div>
     </section>
 
@@ -399,8 +399,8 @@
     <nav class="fab-menu" id="fab-menu" aria-label="Secciones" hidden>
       <ul>
         <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#materias">Materias de litigio</a></li>
         <li><a href="#nosotros">Sobre nosotros</a></li>
+        <li><a href="#materias">Materias de litigio</a></li>
         <li><a href="#socios">Socios titulares</a></li>
         <li><a href="#por-que">Por qué elegirnos</a></li>
         <li><a href="#explicamos">Publicaciones</a></li>
@@ -427,8 +427,8 @@
         <nav class="footer-col" aria-label="Secciones">
           <p class="footer-label">Secciones</p>
           <ul>
-            <li><a href="#materias">Materias</a></li>
             <li><a href="#nosotros">Sobre nosotros</a></li>
+            <li><a href="#materias">Materias</a></li>
             <li><a href="#socios">Socios</a></li>
             <li><a href="#explicamos">Lo que explicamos</a></li>
             <li><a href="#por-que">Por qué elegirnos</a></li>
@@ -549,6 +549,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=34"></script>
+  <script src="js/main.js?v=37"></script>
 </body>
 </html>

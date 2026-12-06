@@ -957,3 +957,9 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 @media (min-width: 62em) {
   .btn-lg, .team-cta, .end-pill { min-height: 34px; height: 34px; padding-block: 0; padding-inline: 1.125rem; font-size: .875rem; }
 }
+
+/* Celulares angostos: tarjeta del equipo un poco más compacta para no quedar bajo el botón de menú */
+@media (max-width: 24.99em) {
+  .hero-team-title { font-size: 1.125rem; }
+  .hero-team .avatars img, .hero-team .avatars span { width: 56px; height: 56px; }
+}
