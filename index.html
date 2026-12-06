@@ -3,6 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Alto del hero fijo en px: en celulares (y navegadores dentro de WhatsApp o Instagram)
+       la ventana cambia de alto al esconder la barra mientras se hace scroll; sin esto el hero
+       se estira y sus tarjetas se mueven. Solo se recalcula al cambiar el ancho (girar). */
+    (function () {
+      var root = document.documentElement, w = 0;
+      var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+      function set() {
+        if (fine.matches || window.innerWidth !== w) {
+          w = window.innerWidth;
+          root.style.setProperty("--screen-h", window.innerHeight + "px");
+          root.classList.toggle("is-short", window.innerHeight < 650);   /* pantallas bajas: menos tarjetas en el hero */
+        }
+      }
+      set(); window.addEventListener("resize", set);
+    })();
+  </script>
   <title>Abogados en Santa Cruz de la Sierra | Subirana &amp; Asociados, Soluciones Legales</title>
   <meta name="description" content="Estudio jurídico en Santa Cruz de la Sierra, Bolivia. Derecho penal, civil, laboral, familiar y constitucional. Agende una consulta general por WhatsApp con Subirana &amp; Asociados.">
   <meta name="theme-color" content="#081629">
@@ -25,7 +42,7 @@
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/hero-dama-justicia-azul.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=52">
+  <link rel="stylesheet" href="css/styles.css?v=53">
 
   <script type="application/ld+json">
   {
@@ -555,6 +572,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=52"></script>
+  <script src="js/main.js?v=53"></script>
 </body>
 </html>
