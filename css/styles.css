@@ -998,17 +998,29 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .hero-team .avatars span { font-size: .8125rem; }
 }
 
-/* Tarjeta "+20 años" en versión mini: arriba a la derecha de la estatua, junto a su
-   cabeza. Sin la lista de materias (va completa en "Sobre nosotros"). */
+/* Tarjeta "+20 años" en versión mini, a la altura del hombro de la estatua. La estatua
+   y la tarjeta comparten caja (.hero-figure): la tarjeta se ubica en proporción al
+   alto de la figura, así cae en el hombro en cualquier pantalla. En pantallas
+   grandes la caja no existe (display: contents) y todo queda como estaba. */
+.hero-figure { display: contents; }
 @media (max-width: 47.99em) {
-  .hero-areas {
-    display: block; order: 1; position: relative; z-index: 2; align-self: flex-end;
-    margin-top: 1rem; padding: .55rem .9rem .6rem; border-radius: var(--r-md);
+  .hero-figure {
+    display: block; position: relative; flex: 1 1 0; min-height: 0;
+    margin: .25rem 0 -10rem; container-type: size;   /* la parte baja queda fuera del marco */
   }
-  .hero-statue { order: 2; margin-top: -3.4rem; }
+  .hero-figure .hero-statue { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .hero-areas {
+    display: block; position: absolute; z-index: 2; right: 0; top: calc(22.5cqh - 1.6rem);
+    padding: .55rem .9rem .6rem; border-radius: var(--r-md);
+  }
   .hero-areas-label, .hero-areas-list { display: none; }
   .hero-areas-num { display: flex; flex-direction: column; line-height: 1.1; }
   .hero-areas-num strong { font: 800 1.375rem/1.05 var(--font-display); letter-spacing: -.02em; color: var(--navy-900); }
   .hero-areas-num i { font-style: normal; color: var(--bronze); margin-right: .04em; }
   .hero-areas-num span { font: 600 .75rem/1.2 var(--font-display); color: var(--on-light-soft); white-space: nowrap; }
+
+  /* Tarjeta del equipo: las fotos se reparten el ancho del título, sin hueco al lado del +4 */
+  .hero-team { display: grid; }
+  .hero-team .avatars { width: 0; min-width: 100%; }   /* no aporta ancho: el título fija el ancho de la tarjeta */
+  .hero-team .avatars img, .hero-team .avatars span { flex: 1 1 0; width: auto; height: auto; min-width: 0; aspect-ratio: 1; }
 }
