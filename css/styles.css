@@ -915,13 +915,13 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .fab-wa {
     display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
     color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent;
-    background: rgba(119, 106, 78, .92); border: 1px solid rgba(255, 255, 255, .28);   /* bronce oscuro: icono blanco con contraste AA */
+    background: rgba(8, 22, 41, .86); border: 1px solid rgba(244, 247, 249, .14);   /* mismo azul que el botón de menú */
     -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 30px -12px rgba(0, 0, 0, .6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 14px 30px -12px rgba(0, 0, 0, .6);
     transition: transform .3s var(--ease), background-color .25s var(--ease);
     animation: fab-in .6s var(--ease) .75s both;
   }
-  .fab-wa:hover { background: #776A4E; }
+  .fab-wa:hover { background: var(--navy-700); }
   .fab-wa:active { transform: scale(.93); }
   .fab-wa:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
   .site-footer { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)); }
