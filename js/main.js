@@ -486,4 +486,26 @@ const WHATSAPP_NUMBER = "";
     update();
   })();
 
+  /* ---- Sobre nosotros: las cifras cuentan desde 0 al aparecer ------------------ */
+  (function () {
+    var box = document.querySelector(".about-stats");
+    var counts = box ? box.querySelectorAll(".count[data-count]") : [];
+    if (!counts.length || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    counts.forEach(function (el) { el.style.minWidth = el.dataset.count.length + "ch"; el.textContent = "0"; });
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      var start = null, DUR = 1400;
+      function frame(t) {
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / DUR), e = 1 - Math.pow(1 - k, 3);
+        counts.forEach(function (el) { el.textContent = Math.round(e * Number(el.dataset.count)); });
+        if (k < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }, { threshold: .5 });
+    io.observe(box);
+  })();
+
 })();

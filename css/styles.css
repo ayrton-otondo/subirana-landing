@@ -673,27 +673,35 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 @media (min-width: 64em) { .team { min-height: 36rem; } }
 
 /* ---- Sobre nosotros -------------------------------------------------------- */
-/* Sobre nosotros: título en dos tonos y texto lado a lado; debajo, una fila de cifras
-   grandes separadas por líneas finas (sin cajas), en el tono de "Por qué elegirnos". */
-.about-top { display: grid; gap: 1.25rem; }
-.about-top h2 { max-width: 34rem; color: var(--navy-900); }
+/* Sobre nosotros: título, texto y frase centrados; debajo, las cifras en una barra azul
+   (número grande + etiqueta, separadas por líneas finas) que cuentan al aparecer. */
+.about-top { display: grid; justify-items: center; gap: 1.25rem; text-align: center; }
+.about-top h2 { max-width: 40rem; color: var(--navy-900); }
 .about-top h2 i { font-style: normal; color: var(--bronze); }
 .about .is-mute { color: #8C97A6; }
-.about-lede { max-width: 34rem; font-size: .9375rem; line-height: 1.6; color: var(--on-light-soft); }
-.about-note { margin-top: 0; padding-top: 1.75rem; max-width: 28rem; }
-.about-stats { margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule-light); }
-.about-stat { padding: 1.5rem 1rem 0 0; }
-.about-stat:nth-child(even) { padding-left: 1.25rem; border-left: 1px solid var(--rule-light); }
-.about-stat:nth-child(n+3) { margin-top: 1.5rem; border-top: 1px solid var(--rule-light); }
-.about-stat dt { font: 800 clamp(3rem, 2.2rem + 3.2vw, 4.75rem)/.9 var(--font-display); letter-spacing: -.05em; color: var(--navy-900); }
+.about-copy { display: grid; justify-items: center; }
+.about-lede { max-width: 38rem; font-size: .9375rem; line-height: 1.6; color: var(--on-light-soft); }
+.about-note { margin-top: 0; padding-top: 1.75rem; max-width: 30rem; }
+.about-stats {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: .5rem 1.25rem;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--r-lg); color: #fff;
+  background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 30px 60px -30px rgba(8, 22, 41, .55);
+}
+.about-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; padding: 1.5rem .5rem; text-align: center; }
+.about-stat:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, .14); }
+.about-stat:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
+.about-stat dt { font: 800 clamp(2.25rem, 1.8rem + 1.6vw, 3rem)/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .about-stat dt i { font-style: normal; color: var(--bronze); }
-.about-stat dd { margin: .75rem 0 0; font-size: .9375rem; line-height: 1.35; color: var(--on-light-soft); }
+.about-stat .count { display: inline-block; text-align: left; }
+.about-stat dd { margin: 0; max-width: 9rem; font-size: .875rem; line-height: 1.3; color: var(--on-dark-soft); }
 @media (min-width: 62em) {
-  .about-top { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem; align-items: start; }
-  .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .about-stat { padding: 1.75rem 1.5rem 0; border-left: 1px solid var(--rule-light); }
-  .about-stat:first-child { padding-left: 0; border-left: 0; }
-  .about-stat:nth-child(n+3) { margin-top: 0; border-top: 0; }
+  .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 1.75rem 1rem; border-radius: 2rem; }
+  .about-stat { flex-direction: row; gap: 1rem; padding: .5rem 1.5rem; text-align: left; }
+  .about-stat dd { font-size: .9375rem; max-width: 6.5rem; }   /* etiqueta siempre en dos líneas */
+  .about-stat:nth-child(n+2) { border-left: 1px solid rgba(255, 255, 255, .14); }
+  .about-stat:nth-child(n+3) { border-top: 0; }
 }
 
 /* ---- Dónde estamos: mapa ---------------------------------------------------- */
