@@ -263,16 +263,16 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
 }
 
 
-.hero-team { align-items: center; gap: 1rem; padding: .9rem 1rem .9rem 1.4rem; }
-.hero-team-num { font: 800 clamp(2.75rem, 2.2rem + 2vw, 4rem)/.85 var(--font-display); letter-spacing: -.04em; color: var(--navy-900); }
-.hero-team-side { flex: 1; min-width: 0; }
-.hero-team-label { font-size: .875rem; font-weight: 600; color: var(--on-light-soft); }
-.hero-team-row { margin-top: .5rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.hero-team { width: auto; align-items: center; gap: .9rem; padding: 1rem 1.25rem; }   /* el ancho lo da el contenido: sin huecos */
+.hero-team-num { font: 800 3rem/.85 var(--font-display); letter-spacing: -.045em; color: var(--navy-900); }
+.hero-team-side { min-width: 0; }
+.hero-team-label { font-size: .875rem; line-height: 1.25; font-weight: 600; color: var(--on-light-soft); white-space: nowrap; }
+.hero-team-row { margin-top: .5rem; display: flex; align-items: center; }
 .avatars { display: flex; }
-.avatars img, .avatars span { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; }
+.avatars img, .avatars span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; }
 .avatars img { object-fit: cover; object-position: top; }
-.avatars > * + * { margin-left: -12px; }
-.avatars span { display: grid; place-items: center; background: var(--bronze); color: var(--navy-900); font-size: .8125rem; font-weight: 700; }
+.avatars > * + * { margin-left: -9px; }
+.avatars span { display: grid; place-items: center; background: var(--bronze); color: var(--navy-900); font-size: .75rem; font-weight: 700; }
 
 /* Celulares bajos: se resigna lo accesorio antes que el mensaje */
 @media (max-width: 47.99em) and (max-height: 760px) {
@@ -309,6 +309,7 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
 }
 @media (min-width: 75em) {
   .hero-statue { right: 6%; width: 52%; }   /* entre el texto y las tarjetas */
+  .hero-team { width: 17.5rem; padding: 1.15rem 1.35rem; gap: 1rem; }   /* mismo ancho y márgenes que la tarjeta de arriba */
   .hero-areas {
     display: block; position: absolute; z-index: 2; top: clamp(6.5rem, 15svh, 8.5rem); right: clamp(2rem, 3.5vw, 3.25rem);
     width: 17.5rem; padding: 1.15rem 1.35rem 1.25rem;
@@ -316,15 +317,15 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
   .hero-areas-num { display: flex; align-items: center; gap: .85rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(8, 22, 41, .1); }
   .hero-areas-num strong { font: 800 3rem/.85 var(--font-display); letter-spacing: -.045em; color: var(--navy-900); }
   .hero-areas-num i { font-style: normal; color: var(--bronze); margin-right: .04em; }
-  .hero-areas-num span { font-size: .875rem; line-height: 1.25; font-weight: 600; color: var(--on-light-soft); }
+  .hero-areas-num span { font-size: .875rem; line-height: 1.25; font-weight: 600; color: var(--on-light-soft); white-space: nowrap; }
   .hero-areas-label { margin-top: 1rem; display: flex; align-items: center; justify-content: space-between;
     font-size: .6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bronze-ink); }
   .hero-areas-count { font: 600 .6875rem/1 var(--font-display); letter-spacing: .04em; color: var(--on-light-soft); }
-  .hero-areas-list { margin-top: .7rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .hero-areas-list { margin-top: .7rem; display: flex; flex-wrap: wrap; gap: .35rem; }
   .hero-areas-list li {
-    display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .75rem .35rem .6rem; border-radius: var(--pill);
+    display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem .2rem .5rem; border-radius: var(--pill);
     background: rgba(255, 255, 255, .6); border: 1px solid rgba(8, 22, 41, .08); box-shadow: inset 0 1px 0 #fff;
-    font-size: .8125rem; font-weight: 600; color: var(--navy-900);
+    font-size: .75rem; line-height: 1.3; font-weight: 500; color: var(--navy-900);
   }
   .hero-areas-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--bronze); }
 }
