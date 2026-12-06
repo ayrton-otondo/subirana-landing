@@ -181,7 +181,9 @@ img { display: block; max-width: 100%; height: auto; }
   .site-nav a:hover { color: var(--navy-900); }
   .is-scrolled .site-nav a { color: var(--on-dark-soft); }
   .is-scrolled .site-nav a:hover { color: #fff; }
-  .header-inner { gap: 1.25rem; padding-left: .6rem; }
+  .header-inner { gap: 1.25rem; padding-left: .6rem; min-height: 52px; }   /* barra delgada: mismo aire arriba, abajo y a la derecha del botón */
+  .site-nav a { min-height: 36px; }
+  .brand { min-height: 36px; }
 }
 
 /* ---- Aparición al desplazarse (JS marca .reveal y luego .is-visible) -------------
