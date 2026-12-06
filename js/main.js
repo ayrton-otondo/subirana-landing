@@ -94,20 +94,54 @@ const WHATSAPP_NUMBER = "";
     updateHeader();
   }
 
-  /* --- Menú móvil -------------------------------------------------------- */
-  var toggle = document.querySelector(".menu-toggle");
-  var nav = document.getElementById("menu");
-  if (toggle && nav) {
-    function setMenu(open) {
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-open", open);
-    }
-    toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setMenu(false); toggle.focus(); }
+  /* --- Menú: marca la sección visible (en móvil se ve en la barra inferior) --- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
+        var link = byId[en.target.id];
+        if (link) link.setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(byId).forEach(function (id) { var sec = document.getElementById(id); if (sec) spy.observe(sec); });
+    var hero = document.querySelector(".hero");
+    if (hero) new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) navLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
+    }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
+  }
+
+  /* --- Aparición al desplazarse: los bloques suben y se funden al entrar en pantalla --- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealSel = [
+      ".section-head", ".areas > li", ".about-copy", ".about-stats > div",
+      ".socios-head", ".partners > li", ".team-note",
+      ".steps-title", ".steps > li",
+      ".split-left", ".split-right",
+      ".map", ".end-title", ".end-links", ".footer-top > *"
+    ].join(",");
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSel));
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add("is-visible"); revealIO.unobserve(el);
+        // al terminar, se quitan las clases para devolverle al bloque sus propias transiciones
+        setTimeout(function () { el.classList.remove("reveal", "is-visible"); el.style.removeProperty("--rd"); }, 1100);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    revealEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * .92) return;        // lo que ya se ve al cargar no se anima
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--rd", Math.min(sibs, 4) * 0.08 + "s");
+      el.classList.add("reveal");
+      revealIO.observe(el);
     });
-    window.matchMedia("(min-width: 62em)").addEventListener("change", function () { setMenu(false); });
   }
 
   /* --- "Lo que explicamos": pestañas por tema ------------------------------- */
