@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/hero-dama-justicia-azul.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=40">
+  <link rel="stylesheet" href="css/styles.css?v=41">
 
   <script type="application/ld+json">
   {
@@ -348,11 +348,16 @@
         <div class="map">
           <div class="map-inner">
             <div class="map-frame">
-              <iframe class="map-embed" title="Mapa: oficina de Subirana &amp; Asociados, Calle Cañada Strongest 61, Santa Cruz de la Sierra" src="https://www.google.com/maps?q=-17.7727325,-63.1829796&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <iframe class="map-embed" title="Mapa: oficina de Subirana &amp; Asociados, Calle Cañada Strongest 61, Santa Cruz de la Sierra" src="https://www.google.com/maps?ll=-17.7727325,-63.1829796&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+              <!-- El mapa va sin el pin de Google (ll en vez de q) y queda fijo: encima va el pin dorado del estudio,
+                   justo en el centro, y tocar el mapa abre la ubicación en Google Maps -->
+              <a class="map-hit" href="https://www.google.com/maps/search/?api=1&amp;query=-17.7727325,-63.1829796" target="_blank" rel="noopener" aria-label="Ver la ubicación de la oficina en Google Maps">
+                <span class="map-pin map-pin-center" aria-hidden="true"><img src="assets/brand/logo-mark-navy.svg" alt="" width="28" height="17"></span>
+              </a>
               <!-- Respaldo si el entorno bloquea los mapas incrustados (p. ej. la vista previa): imagen propia con pin -->
               <a class="map-static" href="https://www.google.com/maps/search/?api=1&amp;query=-17.7727325,-63.1829796" target="_blank" rel="noopener" aria-label="Ver la ubicación de la oficina en Google Maps" hidden>
                 <img src="assets/photos/mapa-oficina.webp" alt="" width="1440" height="810" loading="lazy">
-                <span class="map-pin" aria-hidden="true"><img src="assets/brand/logo-mark.svg" alt="" width="28" height="17"></span>
+                <span class="map-pin" aria-hidden="true"><img src="assets/brand/logo-mark-navy.svg" alt="" width="28" height="17"></span>
                 <span class="map-credit">© colaboradores de OpenStreetMap</span>
               </a>
             </div>
@@ -548,6 +553,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=40"></script>
+  <script src="js/main.js?v=41"></script>
 </body>
 </html>

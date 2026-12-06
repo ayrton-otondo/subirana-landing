@@ -724,21 +724,25 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   padding: .5rem; border-radius: calc(var(--r-xl) - .5rem); border: 1px solid #E6E6E6; background: #EAEAEA;
 }
 .map-frame { position: relative; height: 18rem; margin: -.5rem -.5rem .5rem; overflow: hidden; }
-.map-embed { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.02); }
+.map-embed { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.02); pointer-events: none; }
+.map-hit { position: absolute; inset: 0; display: block; }
+.map-hit:focus-visible { outline: 2px solid var(--bronze); outline-offset: -4px; }
+.map-pin.map-pin-center { left: 50%; }   /* el mapa sin pin queda centrado en la oficina */
 .map-static { position: absolute; inset: 0; display: block; }
 .map-static[hidden] { display: none; }
 .map-static > img { width: 100%; height: 100%; object-fit: cover; object-position: 33.6% 50%; transition: transform 1.2s var(--ease); }
 .map-static:hover > img { transform: scale(1.03); }
 .map-fade { display: none; }
 .map-pin {
-  position: absolute; left: 33.6%; top: 50%; width: 48px; height: 48px; margin: -48px 0 0 -24px;
+  position: absolute; left: 33.6%; top: 50%; width: 48px; height: 48px; margin: -58px 0 0 -24px;   /* la punta cae justo en el punto */
   display: grid; place-items: center; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
-  background: #161616; box-shadow: 0 12px 24px -8px rgba(0, 0, 0, .5);
+  background: linear-gradient(135deg, #C2B07A 0%, var(--bronze) 45%, #8A7B50 100%);   /* pin dorado */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 12px 24px -8px rgba(0, 0, 0, .5);
 }
 .map-pin img { width: 24px; height: auto; transform: rotate(45deg); }
 .map-pin::after {                                   /* pulso suave en la base */
   content: ""; position: absolute; left: -10px; bottom: -10px; width: 20px; height: 20px; border-radius: 50%;
-  background: rgba(0, 0, 0, .22); animation: map-pulse 2.4s ease-out infinite;
+  background: rgba(164, 148, 97, .45); animation: map-pulse 2.4s ease-out infinite;
 }
 @keyframes map-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
 .map-credit { position: absolute; left: .75rem; top: .6rem; font-size: .625rem; color: #555; }

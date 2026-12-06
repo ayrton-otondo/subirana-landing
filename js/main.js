@@ -272,7 +272,8 @@ const WHATSAPP_NUMBER = "";
   var mapEmbed = document.querySelector(".map-embed");
   var mapStatic = document.querySelector(".map-static");
   if (mapEmbed && mapStatic) {
-    var useStatic = function () { mapStatic.hidden = false; mapEmbed.remove(); };
+    var mapHit = document.querySelector(".map-hit");
+    var useStatic = function () { mapStatic.hidden = false; mapEmbed.remove(); if (mapHit) mapHit.remove(); };
     /* Dentro de otro sitio (p. ej. una vista previa embebida) el visor bloquea
        el mapa de Google sin avisar a esta página: ahí se usa la imagen propia.
        En el dominio real la página no va enmarcada y se ve el mapa interactivo. */
