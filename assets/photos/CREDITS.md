@@ -15,5 +15,8 @@ Son imágenes de muestra hasta tener fotos reales del estudio. Las fotos de los 
 | linkedin.webp | https://www.pexels.com/photo/justice-scales-and-gavel-on-wooden-surface-5668882/ |
 | hero-dama-justicia-azul.webp | Imagen provista por el usuario (6 dic 2026), versión con vestido azul; fondo blanco quitado. Confirmar derechos de uso antes de publicar. |
 
+## Vista previa al compartir
+- `assets/og-subirana.jpg` (1200×630): foto del equipo en reunión provista por el usuario (6 dic 2026), con el titular del hero en Plus Jakarta Sans y el logo. Confirmar derechos de uso.
+
 ## Mapa de la oficina
 - `mapa-oficina.webp`: teselas de OpenStreetMap (zoom 16) alrededor de -17.7727325, -63.1829796, en escala de grises. © colaboradores de OpenStreetMap, licencia ODbL. La atribución se muestra sobre el mapa.
