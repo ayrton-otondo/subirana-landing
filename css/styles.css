@@ -923,7 +923,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .fab-menu a[aria-current="true"]::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--bronze); }
 }
 @keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
-@media (max-width: 61.99em) { .hero-frame { padding-bottom: calc(var(--gutter) + 4.5rem + env(safe-area-inset-bottom, 0px)); } }   /* la tarjeta del equipo queda sobre el botón de menú */
+@media (max-width: 61.99em) { .hero-frame { padding-bottom: calc(var(--gutter) + 4.5rem); } }   /* la tarjeta del equipo queda sobre el botón de menú */
 
 /* ---- Móvil: cabecera que se queda arriba (no acompaña el scroll), sin Contáctanos;
    el contacto pasa a un botón de WhatsApp bajo el botón de menú ---------------------- */
@@ -950,7 +950,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .fab-wa:active { transform: scale(.93); }
   .fab-wa:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
   .site-footer { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)); }
-  .hero-frame { padding-bottom: calc(var(--gutter) + 8.5rem + env(safe-area-inset-bottom, 0px)); }
+  .hero-frame { padding-bottom: calc(var(--gutter) + 8.5rem); }
 }
 @media (prefers-reduced-motion: reduce) { .fab-wa { animation: none; } }
 
@@ -1009,7 +1009,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .hero-areas-num i { font-style: normal; color: var(--bronze); margin-right: .04em; }
   .hero-areas-num span { font: 600 .75rem/1.2 var(--font-display); letter-spacing: 0; color: var(--on-light-soft); white-space: nowrap; }
 
-  .hero-bottom { position: absolute; z-index: 2; left: var(--gutter); bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0; }
+  .hero-bottom { position: absolute; z-index: 2; left: var(--gutter); bottom: var(--gutter); margin: 0; padding: 0; }   /* sin env(safe-area-inset-bottom): Safari lo cambia al hacer scroll y la tarjeta se movía */
   .hero-team { display: grid; justify-self: start; position: static; width: auto; padding: .55rem .9rem .6rem; gap: .4rem; }
   .hero-team-title { font-size: .875rem; }
   /* las fotos se reparten el ancho del título, sin hueco al lado del +4 */
