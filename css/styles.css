@@ -571,7 +571,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .sheet.is-expanded .sheet-panel { height: 100%; border-radius: 0; }
 .sheet.is-expanded .sheet-close, .sheet.is-expanded .sheet-book { top: calc(30px + env(safe-area-inset-top, 0px)); }
 .sheet.is-expanded .sheet-grab { top: env(safe-area-inset-top, 0px); }
-.sheet.is-expanded .sheet-cover { padding-top: calc(38px + env(safe-area-inset-top, 0px)); }
+.sheet.is-expanded .sheet-cover { padding-top: calc(86px + env(safe-area-inset-top, 0px)); }
 .sheet.is-closing .sheet-panel { animation: sheet-down .4s var(--sheet-ease) forwards; }
 .sheet-grab {
   position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 26px;
@@ -605,11 +605,11 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .sheet.is-scrolled .sheet-close:focus-visible, .sheet.is-scrolled .sheet-book:focus-visible { outline-color: var(--navy-900); }
 .sheet-body { overflow-y: auto; overscroll-behavior: contain; }
 .sheet-cover {
-  position: relative; height: 140px; display: flex; align-items: flex-start; justify-content: flex-start; padding: 38px clamp(1.25rem, 4vw, 2rem) 0;
+  position: relative; height: 140px; display: flex; align-items: flex-start; justify-content: flex-end; padding: 86px 16px 0 0;   /* móvil: el SA queda centrado bajo la X */
   transition: padding-top .45s var(--sheet-ease);
   background: radial-gradient(120% 140% at 50% 0%, var(--navy-700) 0%, var(--navy-900) 70%);
 }
-.sheet-logo { display: block; width: auto; height: 34px; opacity: .95; }   /* móvil: solo el monograma SA, para no quedar bajo los botones */
+.sheet-logo { display: block; width: 36px; height: auto; opacity: .95; }   /* móvil: solo el monograma SA, para no quedar bajo los botones */
 .sheet-content { position: relative; padding: 0 clamp(1.25rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2rem); }
 .sheet-avatar { width: 96px; height: 96px; margin-top: -64px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5); position: relative; }
 .sheet-head { margin-top: 1rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
