@@ -315,7 +315,7 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
 @media (min-width: 64em) and (max-height: 820px) {
   .hero .chip { display: none; }
 }
-@media (min-width: 75em) {
+@media (min-width: 75em), (min-width: 64em) and (orientation: landscape) {   /* escritorio y tablet horizontal */
   .hero-statue { right: 6%; width: 52%; }   /* entre el texto y las tarjetas */
   .hero-team { width: 17.5rem; padding: .8rem 1.35rem .85rem; gap: .5rem; }
   .hero-team { position: absolute; bottom: 0; left: calc(58% - 8.75rem); }   /* abajo, del lado de la balanza, sobre el pie de la estatua */   /* mismo ancho y márgenes que la tarjeta de arriba */
@@ -973,54 +973,81 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .btn-lg, .team-cta, .end-pill { position: relative; min-height: 34px; height: 34px; padding-block: 0; padding-inline: 1.125rem; font-size: .875rem; }
 .btn-lg::after, .team-cta::after, .end-pill::after { content: ""; position: absolute; inset: -5px 0; }
 
-/* ---- Hero en celular -------------------------------------------------------------
-   Texto arriba; la estatua llena el espacio que queda debajo de los botones (sin
-   tapar nada, a cualquier alto de pantalla) y la tarjeta del equipo se apoya en su
-   pie, abajo a la izquierda, junto a los botones flotantes. */
+/* ---- Hero en celular y tablet vertical ----------------------------------------------
+   Texto arriba; la estatua llena el espacio que queda debajo de los botones (se corta
+   abajo y se desvanece en blanco). La tarjeta "+20 años" cae en el hombro y la del
+   equipo se apoya abajo a la izquierda, junto a los botones flotantes.
+   Estatua y tarjeta "+20" comparten caja (.hero-figure) para que la tarjeta se ubique
+   en proporción al alto de la figura; en escritorio la caja no existe (display: contents). */
+.hero-figure { display: contents; }
 @media (max-width: 47.99em) {
-  .hero-frame { padding-bottom: 0; }
   .brand-logo { margin-left: -11px; }   /* el logo arranca en la misma línea que el texto */
+}
+@media (max-width: 29.99em) {
+  .hero-actions .btn-lg { flex: 1 1 auto; }   /* en celular angosto los dos botones llenan la fila */
+}
+@media (max-width: 47.99em), (max-width: 74.99em) and (orientation: portrait) {
+  .hero-frame { padding-bottom: 0; }
+  .hero-frame::after { content: none; }
   .hero .chip { font-size: .8125rem; }
   .hero-lede { font-size: 1rem; font-weight: 500; line-height: 1.5; max-width: 21rem; }
   .hero-actions { flex-direction: row; flex-wrap: wrap; gap: .5rem; }
-  .hero-actions .btn-lg { flex: 1 1 auto; padding-inline: .875rem; font-size: .8125rem; letter-spacing: .03em; }
-  .hero-statue {
-    position: relative; right: auto; bottom: auto; flex: 1 1 0; min-height: 0;
-    width: 100%; height: auto; margin: .25rem 0 -10rem; object-position: 62% bottom;   /* la parte baja queda fuera del marco: la figura gana alto */
-    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 15rem), transparent calc(100% - 10rem));
-    mask-image: linear-gradient(180deg, #000 calc(100% - 15rem), transparent calc(100% - 10rem));   /* se desvanece en blanco justo en el borde */
-  }
-  .hero-bottom { position: absolute; left: var(--gutter); bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0; }
-  .hero-team { padding: .55rem .9rem .6rem; gap: .4rem; border-radius: var(--r-md, 1rem); }
-  .hero-team-title { font-size: .875rem; }
-  .hero-team .avatars img, .hero-team .avatars span { width: 38px; height: 38px; border-width: 2px; }
-  .hero-team .avatars > * + * { margin-left: -7px; }
-  .hero-team .avatars span { font-size: .8125rem; }
-}
+  .hero-actions .btn-lg { padding-inline: .875rem; font-size: .8125rem; letter-spacing: .03em; }
 
-/* Tarjeta "+20 años" en versión mini, a la altura del hombro de la estatua. La estatua
-   y la tarjeta comparten caja (.hero-figure): la tarjeta se ubica en proporción al
-   alto de la figura, así cae en el hombro en cualquier pantalla. En pantallas
-   grandes la caja no existe (display: contents) y todo queda como estaba. */
-.hero-figure { display: contents; }
-@media (max-width: 47.99em) {
   .hero-figure {
     display: block; position: relative; flex: 1 1 0; min-height: 0;
     margin: .25rem 0 -10rem; container-type: size;   /* la parte baja queda fuera del marco */
   }
-  .hero-figure .hero-statue { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .hero-figure .hero-statue {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-position: 62% bottom;
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .18));
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 15rem), transparent calc(100% - 10rem));
+    mask-image: linear-gradient(180deg, #000 calc(100% - 15rem), transparent calc(100% - 10rem));   /* se desvanece en blanco justo en el borde */
+  }
+
+  /* Tarjetas: vidrio sin desenfoque. En iPhone el desenfoque se redibuja al hacer
+     scroll y la tarjeta parece moverse sola; con fondo blanco translúcido queda quieta. */
+  .hero-team, .hero-areas {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .72) 100%);
+    border-radius: var(--r-md);
+  }
+
   .hero-areas {
-    display: block; position: absolute; z-index: 2; right: 0; top: calc(22.5cqh - 1.6rem);
-    padding: .55rem .9rem .6rem; border-radius: var(--r-md);
+    display: block; position: absolute; z-index: 2; top: calc(22.5cqh - 1.6rem); right: 0; left: auto; bottom: auto;
+    width: auto; padding: .55rem .9rem .6rem;
   }
   .hero-areas-label, .hero-areas-list { display: none; }
-  .hero-areas-num { display: flex; flex-direction: column; line-height: 1.1; }
+  .hero-areas-num { display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; line-height: 1.1; }
   .hero-areas-num strong { font: 800 1.375rem/1.05 var(--font-display); letter-spacing: -.02em; color: var(--navy-900); }
   .hero-areas-num i { font-style: normal; color: var(--bronze); margin-right: .04em; }
-  .hero-areas-num span { font: 600 .75rem/1.2 var(--font-display); color: var(--on-light-soft); white-space: nowrap; }
+  .hero-areas-num span { font: 600 .75rem/1.2 var(--font-display); letter-spacing: 0; color: var(--on-light-soft); white-space: nowrap; }
 
-  /* Tarjeta del equipo: las fotos se reparten el ancho del título, sin hueco al lado del +4 */
-  .hero-team { display: grid; }
+  .hero-bottom { position: absolute; z-index: 2; left: var(--gutter); bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0; }
+  .hero-team { display: grid; justify-self: start; position: static; width: auto; padding: .55rem .9rem .6rem; gap: .4rem; }
+  .hero-team-title { font-size: .875rem; }
+  /* las fotos se reparten el ancho del título, sin hueco al lado del +4 */
   .hero-team .avatars { width: 0; min-width: 100%; }   /* no aporta ancho: el título fija el ancho de la tarjeta */
-  .hero-team .avatars img, .hero-team .avatars span { flex: 1 1 0; width: auto; height: auto; min-width: 0; aspect-ratio: 1; }
+  .hero-team .avatars img, .hero-team .avatars span { flex: 1 1 0; width: auto; height: auto; min-width: 0; aspect-ratio: 1; border-width: 2px; }
+  .hero-team .avatars > * + * { margin-left: -7px; }
+  .hero-team .avatars span { font-size: .8125rem; }
+}
+/* Tablet vertical: lo mismo, a mayor escala */
+@media (min-width: 48em) and (max-width: 74.99em) and (orientation: portrait) {
+  .hero-lede { font-size: 1.125rem; max-width: 26rem; }
+  .hero-actions .btn-lg { font-size: .875rem; padding-inline: 1.125rem; }
+  .hero-figure .hero-statue { object-position: 66% bottom; }
+  .hero-areas { padding: .8rem 1.25rem .85rem; right: 2%; }
+  .hero-areas-num strong { font-size: 2rem; }
+  .hero-areas-num span { font-size: .9375rem; }
+  .hero-team { padding: .8rem 1.25rem .85rem; gap: .55rem; }
+  .hero-team-title { font-size: 1.125rem; }
+}
+/* Tablet horizontal (1024 px aprox.): la estatua se corre a la derecha para no pisar el
+   titular y las tarjetas se achican un poco */
+@media (min-width: 64em) and (max-width: 74.99em) and (orientation: landscape) {
+  .hero-statue { right: 0; width: 46%; height: 118%; bottom: -32%; }
+  .hero-areas { width: 15rem; padding: .95rem 1.1rem 1rem; right: 1.5rem; top: 40%; }
+  .hero-areas-num strong, .hero-areas-num span { font-size: 1.2rem; }
+  .hero-team { left: calc(52% - 8.75rem); }
 }
