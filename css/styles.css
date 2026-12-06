@@ -32,6 +32,7 @@
   --navy-900: #081629;
   --navy-800: #101E34;
   --mist:     #E5ECF0;
+  --mute:     #6E7A8A;                /* parte apagada de los textos en dos tonos (3,5:1 sobre la página) */
   --page:     #E7E6E4;                /* fondo general de la página (gris cálido) */
   --bronze:   #A49461;
   --bronze-deep: #776A4E;
@@ -86,6 +87,9 @@ body {
 h1, h2 { font-family: var(--font-display); font-weight: 800; margin: 0; text-wrap: balance; letter-spacing: -.03em; }
 h3 { font-family: var(--font-display); font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
 h2 em, h1 em { font-style: normal; color: var(--bronze-deep); }
+/* Títulos de sección: dos tonos (parte apagada en gris) y punto dorado, en todas las secciones */
+.section h2 .is-mute { color: var(--mute); }
+.section h2 > i { font-style: normal; color: var(--bronze); }
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; }
@@ -224,7 +228,7 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
   width: fit-content; letter-spacing: -.035em; color: var(--navy-900);
 }
 .hero-title span { display: block; width: fit-content; }
-.hero-title .is-mute, .hero-lede .is-mute { color: #8C97A6; }      /* dos tonos, como el título de LinkedIn */
+.hero-title .is-mute, .hero-lede .is-mute { color: var(--mute); }      /* dos tonos, como el título de LinkedIn */
 .hero-title i { font-style: normal; color: var(--bronze); }
 .hero-lede { margin-top: clamp(1.25rem, 3.6svh, 2.25rem); max-width: 27rem; font: 600 clamp(1.0625rem, 1rem + .3vw, 1.25rem)/1.45 var(--font-display); letter-spacing: -.015em; color: var(--navy-900); }
 .hero-actions { margin-top: clamp(1rem, 2.6svh, 1.75rem); display: flex; flex-direction: column; gap: .6rem; }
@@ -416,7 +420,7 @@ main { display: flex; flex-direction: column; gap: var(--section-y); }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px -10px rgba(0, 0, 0, .25);
 }
 .split-left h2 { margin-top: .9rem; color: var(--navy-900); }
-.split-left .is-mute, .split-note .is-mute { color: #8C97A6; }
+.split-left .is-mute, .split-note .is-mute { color: var(--mute); }
 .split-sub { margin-top: 1rem; max-width: 24rem; font-size: .9375rem; line-height: 1.55; color: var(--on-light-soft); }
 .split-note { margin-top: auto; padding-top: 2.5rem; max-width: 24rem; font: 600 clamp(1.0625rem, 1rem + .3vw, 1.25rem)/1.45 var(--font-display); letter-spacing: -.015em; color: var(--navy-900); }
 .split-mark { display: block; height: 1.6rem; margin-bottom: .5rem; font: 800 3.25rem/1 var(--font-display); color: var(--bronze); }
@@ -686,7 +690,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .about-top { display: grid; justify-items: center; gap: 1.25rem; text-align: center; }
 .about-top h2 { max-width: 40rem; color: var(--navy-900); }
 .about-top h2 i { font-style: normal; color: var(--bronze); }
-.about .is-mute { color: #8C97A6; }
+.about .is-mute { color: var(--mute); }
 .about-copy { display: grid; justify-items: center; }
 .about-lede { max-width: 38rem; font-size: .9375rem; line-height: 1.6; color: var(--on-light-soft); }
 .about-note { margin-top: 0; padding-top: 1.75rem; max-width: 30rem; }
@@ -717,7 +721,6 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
    de horario flotante a la derecha (estructura de kabero.org). Escala de grises.
    Si el entorno bloquea el mapa incrustado, JS muestra .map-static (imagen propia con pin,
    que cae en el 33,6 % / 50 % de la imagen; object-position mantiene ese punto al recortar). */
-.section-map h2 { color: #161616; }
 .map { padding: .5rem; border-radius: var(--r-xl); background: #fff; box-shadow: 0 14px 36px 0 rgba(0, 0, 0, .14); }
 .map-inner {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
@@ -784,7 +787,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 }
 
 /* ---- Primera consulta: números grandes recortados, uno resaltado -------------- */
-.steps-title { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.steps-title { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); text-align: center; }   /* centrado: las 4 columnas de abajo también lo están */
 .steps { display: grid; gap: clamp(2.5rem, 6vw, 3rem); margin: 0; padding: 0; list-style: none; }
 .step { text-align: center; }
 .step-num {
