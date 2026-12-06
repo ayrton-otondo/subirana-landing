@@ -168,45 +168,10 @@ img { display: block; max-width: 100%; height: auto; }
 .btn-header { padding-inline: 1.125rem; }
 @media (max-width: 39.99em) { .btn-header { min-height: 31px; padding: .5625rem .875rem; font-size: .75rem; letter-spacing: .04em; } .btn-header::after { inset: -7px 0; } }
 
-/* Menú: en móvil, barra flotante de vidrio abajo (como una app); en escritorio, enlaces en el header */
-.nav-ico { flex: none; }
-.nav-short { display: none; }
-@media (max-width: 61.99em) {
-  .site-nav {
-    position: fixed; z-index: 60; left: 50%; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
-    width: min(calc(100% - 1.5rem), 28rem); transform: translateX(-50%);
-    padding: 5px; border-radius: var(--pill); pointer-events: auto;
-    background: rgba(8, 22, 41, .8); border: 1px solid rgba(244, 247, 249, .14);
-    -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 18px 40px -16px rgba(0, 0, 0, .65);
-    animation: dock-in .6s var(--ease) .5s both;
-  }
-  .site-nav ul { display: flex; }
-  .site-nav li { flex: 1 1 0; min-width: 0; }
-  .site-nav a {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    min-height: 54px; padding: 4px 2px; border-radius: var(--pill); text-decoration: none;
-    font: 500 .6875rem/1.1 var(--font-body); letter-spacing: .01em; color: var(--on-dark-soft);
-    transition: color .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .site-nav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .site-nav .nav-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .site-nav .nav-short { display: block; }
-  .site-nav a .nav-ico { transition: transform .3s var(--ease), color .3s var(--ease); }
-  .site-nav a:active .nav-ico { transform: scale(.88); }
-  .site-nav a[aria-current="true"] {
-    color: #fff;
-    background: linear-gradient(180deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .06) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 0 0 1px rgba(255, 255, 255, .12);
-  }
-  .site-nav a[aria-current="true"] .nav-ico { color: var(--bronze-light); }
-  .site-nav a:focus-visible { outline-color: #fff; outline-offset: -3px; }
-}
-@keyframes dock-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
-
+/* Menú: en escritorio, enlaces en el header; en móvil, botón flotante (ver "Menú flotante") */
+.site-nav { display: none; }
 @media (min-width: 62em) {
-  .nav-ico { display: none; }
+  .site-nav { display: block; }
   .site-nav ul { display: flex; gap: .25rem; }
   .site-nav a {
     display: flex; align-items: center; min-height: 44px; padding-inline: .9rem; text-decoration: none;
@@ -863,7 +828,7 @@ html.sheet-lock { overflow: hidden; }
 /* ---- Movimiento reducido ----------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .hero-statue, .map-pin::after, .site-nav { animation: none; }
+  .rise, .hero-statue, .map-pin::after, .fab { animation: none; }
   html .reveal { opacity: 1; translate: none; transition: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
@@ -887,6 +852,55 @@ html.sheet-lock { overflow: hidden; }
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(8, 22, 41, .08), 0 0 0 3px rgba(255, 255, 255, .08), 0 12px 26px -14px rgba(0, 0, 0, .45);
 }
 .btn-white:hover { border-color: #fff; }
-/* Móvil: espacio al pie para que la barra de menú no tape el final del footer */
-@media (max-width: 61.99em) { .site-footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); } }
-@media (max-width: 61.99em) { .hero-frame { padding-bottom: calc(var(--gutter) + 4.75rem + env(safe-area-inset-bottom, 0px)); } }   /* la tarjeta del equipo queda sobre la barra de menú */
+/* Móvil: espacio al pie para que el botón de menú no tape el final del footer */
+@media (max-width: 61.99em) { .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); } }
+
+/* ---- Menú flotante (móvil) ----------------------------------------------------
+   Botón redondo abajo a la derecha. El anillo bronce muestra cuánto se avanzó en la
+   página (JS fija --progress de 0 a 1). Al tocarlo se despliega la lista de secciones. */
+.fab-nav { display: none; }
+@media (max-width: 61.99em) {
+  .fab-nav { display: block; position: fixed; z-index: 60; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  .fab {
+    position: relative; display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border-radius: 50%;
+    color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    background: rgba(8, 22, 41, .86); border: 1px solid rgba(244, 247, 249, .14);
+    -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 14px 30px -12px rgba(0, 0, 0, .6);
+    transition: transform .3s var(--ease);
+    animation: fab-in .6s var(--ease) .6s both;
+  }
+  .fab:active { transform: scale(.93); }
+  .fab:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+  .fab-ring { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: rotate(-90deg); pointer-events: none; }
+  .fab-ring circle { fill: none; stroke-width: 2.5; }
+  .fab-track { stroke: rgba(255, 255, 255, .12); }
+  .fab-progress { stroke: var(--bronze); stroke-linecap: round; stroke-dasharray: 169.65; stroke-dashoffset: calc(169.65 * (1 - var(--progress, 0))); transition: stroke-dashoffset .15s linear; }
+  .fab-ico { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: transform .3s var(--ease); }
+  .fab-ico .m-close { display: none; }
+  .fab[aria-expanded="true"] .m-open { display: none; }
+  .fab[aria-expanded="true"] .m-close { display: block; }
+  .fab[aria-expanded="true"] .fab-ico { transform: rotate(90deg); }
+
+  .fab-menu {
+    position: absolute; right: 0; bottom: calc(100% + .75rem); width: min(17.5rem, calc(100vw - 2rem));
+    padding: .45rem; border-radius: var(--r-lg);
+    background: rgba(8, 22, 41, .9); border: 1px solid rgba(244, 247, 249, .12);
+    -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 50px -18px rgba(0, 0, 0, .7);
+    transform-origin: 100% 100%; opacity: 0; transform: translateY(8px) scale(.94);
+    transition: opacity .22s var(--ease), transform .28s var(--ease);
+  }
+  .fab-menu[hidden] { display: none; }
+  .fab-menu.is-open { opacity: 1; transform: none; }
+  .fab-menu a {
+    display: flex; align-items: center; min-height: 46px; padding: 0 1rem; border-radius: var(--r-sm);
+    font: 500 1rem/1.2 var(--font-display); letter-spacing: -.01em; color: var(--on-dark-soft); text-decoration: none;
+    transition: background-color .2s var(--ease), color .2s var(--ease);
+  }
+  .fab-menu a:hover, .fab-menu a:focus-visible { color: #fff; background: rgba(255, 255, 255, .06); outline: 0; }
+  .fab-menu a[aria-current="true"] { color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+  .fab-menu a[aria-current="true"]::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--bronze); }
+}
+@keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
+@media (max-width: 61.99em) { .hero-frame { padding-bottom: calc(var(--gutter) + 4.5rem + env(safe-area-inset-bottom, 0px)); } }   /* la tarjeta del equipo queda sobre el botón de menú */

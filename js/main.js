@@ -94,24 +94,73 @@ const WHATSAPP_NUMBER = "";
     updateHeader();
   }
 
-  /* --- Menú: marca la sección visible (en móvil se ve en la barra inferior) --- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  /* --- Menús: marcan la sección visible (escritorio y menú flotante) ------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"], .fab-menu a[href^="#"]'));
   if (navLinks.length && "IntersectionObserver" in window) {
-    var byId = {};
-    navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var markCurrent = function (id) {
+      navLinks.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    };
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
-        var link = byId[en.target.id];
-        if (link) link.setAttribute("aria-current", "true");
+        if (en.isIntersecting) markCurrent(en.target.classList.contains("hero") ? "inicio" : en.target.id);
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    Object.keys(byId).forEach(function (id) { var sec = document.getElementById(id); if (sec) spy.observe(sec); });
-    var hero = document.querySelector(".hero");
-    if (hero) new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) navLinks.forEach(function (a) { a.removeAttribute("aria-current"); });
-    }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
+    var ids = {};
+    navLinks.forEach(function (a) { ids[a.getAttribute("href").slice(1)] = true; });
+    Object.keys(ids).forEach(function (id) {
+      var sec = id === "inicio" ? document.querySelector(".hero") : document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  }
+
+  /* --- Menú flotante (móvil): anillo de avance y lista desplegable -------------- */
+  var fab = document.querySelector(".fab");
+  var fabMenu = document.getElementById("fab-menu");
+  if (fab && fabMenu) {
+    var fabWrap = fab.parentElement;
+    var progressTick = false;
+    var updateProgress = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      fab.style.setProperty("--progress", max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : "0");
+      progressTick = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!progressTick) { progressTick = true; requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+
+    var closeTimer;
+    var setFab = function (open, focusFab) {
+      clearTimeout(closeTimer);
+      fab.setAttribute("aria-expanded", String(open));
+      if (open) {
+        fabMenu.hidden = false;
+        requestAnimationFrame(function () {
+          fabMenu.classList.add("is-open");
+          var cur = fabMenu.querySelector('[aria-current="true"]') || fabMenu.querySelector("a");
+          if (cur) cur.focus({ preventScroll: true });
+        });
+      } else {
+        fabMenu.classList.remove("is-open");
+        closeTimer = setTimeout(function () { fabMenu.hidden = true; }, 280);
+        if (focusFab) fab.focus({ preventScroll: true });
+      }
+    };
+    fab.addEventListener("click", function () { setFab(fab.getAttribute("aria-expanded") !== "true"); });
+    fabMenu.addEventListener("click", function (e) { if (e.target.closest("a")) setFab(false); });
+    document.addEventListener("click", function (e) {
+      if (fab.getAttribute("aria-expanded") === "true" && !fabWrap.contains(e.target)) setFab(false);
+    });
+    // tocar el mapa (un iframe) no llega como clic a la página, pero le quita el foco a la ventana
+    window.addEventListener("blur", function () { if (fab.getAttribute("aria-expanded") === "true") setFab(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && fab.getAttribute("aria-expanded") === "true") setFab(false, true);
+    });
+    window.matchMedia("(min-width: 62em)").addEventListener("change", function () { setFab(false); });
   }
 
   /* --- Aparición al desplazarse: los bloques suben y se funden al entrar en pantalla --- */

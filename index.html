@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/photos/hero-dama-justicia.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -55,8 +55,6 @@
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.5A1.75 1.75 0 1 1 5 7a1.75 1.75 0 0 1 0-3.5zM3.5 8.5h3V20h-3zM9 8.5h2.9v1.6h.1c.4-.8 1.4-1.7 3-1.7 3.1 0 3.7 2 3.7 4.7V20h-3v-6c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V20H9z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.6a3.5 3.5 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -75,11 +73,11 @@
 
       <nav class="site-nav" id="menu" aria-label="Principal">
         <ul>
-          <li><a href="#materias"><svg class="nav-ico" width="20" height="20" aria-hidden="true"><use href="#i-scale"/></svg><span>Materias</span></a></li>
-          <li><a href="#nosotros"><svg class="nav-ico" width="20" height="20" aria-hidden="true"><use href="#i-building"/></svg><span>Nosotros</span></a></li>
-          <li><a href="#socios"><svg class="nav-ico" width="20" height="20" aria-hidden="true"><use href="#i-users"/></svg><span>Socios</span></a></li>
-          <li><a href="#explicamos"><svg class="nav-ico" width="20" height="20" aria-hidden="true"><use href="#i-in"/></svg><span class="nav-full">Publicaciones</span><span class="nav-short" aria-hidden="true">LinkedIn</span></a></li>
-          <li><a href="#ubicacion"><svg class="nav-ico" width="20" height="20" aria-hidden="true"><use href="#i-pin"/></svg><span>Ubicación</span></a></li>
+          <li><a href="#materias">Materias</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#socios">Socios</a></li>
+          <li><a href="#explicamos">Publicaciones</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
         </ul>
       </nav>
 
@@ -408,6 +406,27 @@
     </section>
   </main>
 
+  <!-- Menú móvil: botón flotante con anillo de avance; al tocarlo despliega las secciones -->
+  <div class="fab-nav">
+    <nav class="fab-menu" id="fab-menu" aria-label="Secciones" hidden>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#materias">Materias de litigio</a></li>
+        <li><a href="#nosotros">Sobre nosotros</a></li>
+        <li><a href="#socios">Socios titulares</a></li>
+        <li><a href="#por-que">Por qué elegirnos</a></li>
+        <li><a href="#explicamos">Publicaciones</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#hablemos">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="fab" type="button" aria-expanded="false" aria-controls="fab-menu">
+      <span class="visually-hidden">Menú</span>
+      <svg class="fab-ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="fab-track" cx="30" cy="30" r="27"/><circle class="fab-progress" cx="30" cy="30" r="27"/></svg>
+      <svg class="fab-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="m-open" d="M5 8h14M5 12h14M5 16h14"/><path class="m-close" d="M7 7l10 10M17 7L7 17"/></svg>
+    </button>
+  </div>
+
   <!-- 10. FOOTER -->
   <footer class="site-footer">
     <div class="wrap">
@@ -541,6 +560,6 @@
     </div>
   </dialog>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
