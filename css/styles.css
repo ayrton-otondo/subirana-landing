@@ -314,8 +314,8 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
     display: block; position: absolute; z-index: 2; top: clamp(6.5rem, 15svh, 8.5rem); right: clamp(2rem, 3.5vw, 3.25rem);
     width: 17.5rem; padding: 1.15rem 1.35rem 1.25rem;
   }
-  .hero-areas-num { display: flex; align-items: baseline; gap: .6rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(8, 22, 41, .1); }
-  .hero-areas-num strong { font: 800 1.875rem/1 var(--font-display); letter-spacing: -.035em; color: var(--navy-900); }   /* término medio: acompaña al texto sin dominar */
+  .hero-areas-num { display: flex; align-items: baseline; gap: .3rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(8, 22, 41, .1); }
+  .hero-areas-num strong { font: 800 .9375rem/1.25 var(--font-display); letter-spacing: -.01em; color: var(--navy-900); }   /* mismo tamaño que su texto */
   .hero-areas-num i { font-style: normal; color: var(--bronze); margin-right: .04em; }
   .hero-areas-num span { font-size: .9375rem; line-height: 1.25; font-weight: 600; color: var(--on-light-soft); white-space: nowrap; }
   .hero-areas-label { margin-top: 1rem; display: flex; align-items: center; justify-content: space-between;
