@@ -13,7 +13,7 @@ Son imágenes de muestra hasta tener fotos reales del estudio. Las fotos de los 
 | materia-constitucional.webp | https://www.pexels.com/photo/justice-figurine-on-table-6077091/ |
 | equipo.webp | https://www.pexels.com/photo/people-sitting-on-conference-table-having-a-meeting-7993894/ |
 | linkedin.webp | https://www.pexels.com/photo/justice-scales-and-gavel-on-wooden-surface-5668882/ |
-| hero-dama-justicia.webp | Imagen provista por el usuario (5 dic 2026); fondo quitado y ampliada al doble. Confirmar derechos de uso antes de publicar. |
+| hero-dama-justicia-azul.webp | Imagen provista por el usuario (6 dic 2026), versión con vestido azul; fondo blanco quitado. Confirmar derechos de uso antes de publicar. |
 
 ## Mapa de la oficina
 - `mapa-oficina.webp`: teselas de OpenStreetMap (zoom 16) alrededor de -17.7727325, -63.1829796, en escala de grises. © colaboradores de OpenStreetMap, licencia ODbL. La atribución se muestra sobre el mapa.
