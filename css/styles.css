@@ -986,7 +986,9 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .hero-actions .btn-lg { flex: 1 1 auto; padding-inline: .875rem; font-size: .8125rem; letter-spacing: .03em; }
   .hero-statue {
     position: relative; right: auto; bottom: auto; flex: 1 1 0; min-height: 0;
-    width: 100%; height: auto; margin: .25rem 0 -3.5rem; object-position: 64% bottom;   /* el pedestal se esconde bajo el borde: la figura gana alto */
+    width: 100%; height: auto; margin: .25rem 0 -10rem; object-position: 62% bottom;   /* la parte baja queda fuera del marco: la figura gana alto */
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 15rem), transparent calc(100% - 10rem));
+    mask-image: linear-gradient(180deg, #000 calc(100% - 15rem), transparent calc(100% - 10rem));   /* se desvanece en blanco justo en el borde */
   }
   .hero-bottom { position: absolute; left: var(--gutter); bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0; }
   .hero-team { padding: .55rem .9rem .6rem; gap: .4rem; border-radius: var(--r-md, 1rem); }
