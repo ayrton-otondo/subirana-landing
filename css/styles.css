@@ -973,13 +973,6 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .btn-lg, .team-cta, .end-pill { position: relative; min-height: 34px; height: 34px; padding-block: 0; padding-inline: 1.125rem; font-size: .875rem; }
 .btn-lg::after, .team-cta::after, .end-pill::after { content: ""; position: absolute; inset: -5px 0; }
 
-/* Celulares angostos: tarjeta del equipo un poco más compacta para no quedar bajo el botón de menú */
-@media (max-width: 24.99em) {
-  .hero-team-title { font-size: 1.125rem; }
-  .hero-team .avatars img, .hero-team .avatars span { width: 56px; height: 56px; }
-}
-
-
 /* ---- Hero en celular -------------------------------------------------------------
    Texto arriba; la estatua llena el espacio que queda debajo de los botones (sin
    tapar nada, a cualquier alto de pantalla) y la tarjeta del equipo se apoya en su
@@ -993,11 +986,12 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .hero-actions .btn-lg { flex: 1 1 auto; padding-inline: .875rem; font-size: .8125rem; letter-spacing: .03em; }
   .hero-statue {
     position: relative; right: auto; bottom: auto; flex: 1 1 0; min-height: 0;
-    width: 100%; height: auto; margin-top: 1rem; object-position: 64% bottom;
+    width: 100%; height: auto; margin: .25rem 0 -3.5rem; object-position: 64% bottom;   /* el pedestal se esconde bajo el borde: la figura gana alto */
   }
   .hero-bottom { position: absolute; left: var(--gutter); bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0; }
-  .hero-team { padding: .7rem 1.1rem .75rem; }
-  .hero-team-title { font-size: 1.0625rem; }
-  .hero-team .avatars img, .hero-team .avatars span { width: 50px; height: 50px; }
-  .hero-team .avatars > * + * { margin-left: -8px; }
+  .hero-team { padding: .55rem .9rem .6rem; gap: .4rem; border-radius: var(--r-md, 1rem); }
+  .hero-team-title { font-size: .875rem; }
+  .hero-team .avatars img, .hero-team .avatars span { width: 38px; height: 38px; border-width: 2px; }
+  .hero-team .avatars > * + * { margin-left: -7px; }
+  .hero-team .avatars span { font-size: .8125rem; }
 }
