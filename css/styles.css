@@ -846,7 +846,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .footer-logo { display: block; width: min(100%, 22rem); height: auto; }
 .footer-text { max-width: 44rem; font-size: .9375rem; line-height: 1.7; }
 @media (min-width: 40em) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }
-@media (min-width: 62em) { .footer-top { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr); gap: 2.5rem; } .footer-brand { grid-column: auto; } }
+@media (min-width: 62em) { .footer-top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 4fr); gap: 3rem; } .footer-brand { grid-column: auto; } }
 
 /* ---- Movimiento reducido ----------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -965,41 +965,3 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .hero-team .avatars img, .hero-team .avatars span { width: 56px; height: 56px; }
 }
 
-/* ---- Páginas legales (aviso legal, privacidad, términos, cookies) --------------
-   Columna de lectura cómoda; los datos que debe completar el estudio van marcados. */
-.legal-top { padding: 1.25rem 0; border-bottom: 1px solid var(--rule-light); }
-.legal-top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.legal-brand { display: flex; align-items: center; min-height: 44px; }
-.legal-brand img { display: block; height: 32px; width: auto; }
-.legal-back {
-  display: inline-flex; align-items: center; min-height: 44px; padding-inline: .25rem;
-  font: 600 .8125rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--navy-900); text-decoration: none;
-}
-.legal-back::before { content: "←"; margin-right: .5rem; color: var(--bronze-ink); }
-.legal-back:hover { color: var(--bronze-ink); }
-main.legal { display: block; padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem); }   /* sin el espacio entre secciones de la portada */
-.legal-tabs ul { display: flex; flex-wrap: wrap; gap: .4rem; }
-.legal-tabs a {
-  display: inline-flex; align-items: center; min-height: 38px; padding: 0 .95rem; border-radius: var(--pill);
-  font-size: .8125rem; font-weight: 600; color: var(--on-light-soft); text-decoration: none;
-  background: rgba(255, 255, 255, .6); border: 1px solid var(--rule-light);
-  transition: color .2s var(--ease), background-color .2s var(--ease);
-}
-.legal-tabs a:hover { color: var(--navy-900); background: #fff; }
-.legal-tabs a[aria-current="page"] { color: #fff; background: var(--navy-900); border-color: var(--navy-900); }
-.legal-doc { max-width: 46rem; margin-top: clamp(2rem, 5vw, 3rem); }
-.legal-head { padding-bottom: 1.75rem; margin-bottom: .5rem; border-bottom: 1px solid var(--rule-light); }
-.legal-head h1 { font: 800 clamp(2rem, 1.5rem + 2.2vw, 3rem)/1.05 var(--font-display); letter-spacing: -.035em; color: var(--navy-900); }
-.legal-head .legal-lede { margin-top: .9rem; font-size: 1.0625rem; line-height: 1.6; color: var(--on-light-soft); }
-.legal-head .legal-date { margin-top: 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bronze-ink); }
-.legal-doc h2 { margin-top: 2.25rem; font: 700 1.1875rem/1.3 var(--font-display); letter-spacing: -.015em; color: var(--navy-900); }
-.legal-doc p, .legal-doc li { font-size: 1rem; line-height: 1.7; color: var(--on-light-soft); }
-.legal-doc h2 + p, .legal-doc h2 + ul { margin-top: .6rem; }
-.legal-doc p + p, .legal-doc p + ul, .legal-doc ul + p { margin-top: .85rem; }
-.legal-doc ul { display: grid; gap: .35rem; padding-left: 1.15rem; list-style: disc; }
-.legal-doc li::marker { color: var(--bronze); }
-.legal-doc strong { color: var(--navy-900); font-weight: 600; }
-.legal-doc a { color: var(--navy-900); text-decoration: underline; text-decoration-color: var(--bronze); text-underline-offset: 3px; }
-.tbd { padding: .05em .35em; border-radius: 4px; background: rgba(164, 148, 97, .22); color: var(--navy-900); font-weight: 600; }
-.legal-page .site-footer { margin-top: 0; }
-@media (max-width: 61.99em) { .legal-page .site-footer { padding-bottom: 2rem; } }
