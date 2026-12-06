@@ -945,3 +945,9 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .hero-frame { padding-bottom: calc(var(--gutter) + 8.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .fab-wa { animation: none; } }
+
+/* ---- Escritorio: todos los botones píldora con la altura de "Contáctanos" (34 px).
+   Quedan fuera los controles de las fichas (X y Agendar consulta). ------------------ */
+@media (min-width: 62em) {
+  .btn-lg, .team-cta, .end-pill { min-height: 34px; height: 34px; padding-block: 0; padding-inline: 1.125rem; font-size: .875rem; }
+}
