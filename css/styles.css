@@ -316,7 +316,7 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
   .hero-team { width: 17.5rem; padding: .8rem 1.35rem .85rem; gap: .5rem; }
   .hero-team { position: absolute; bottom: 0; left: calc(58% - 8.75rem); }   /* abajo, del lado de la balanza, sobre el pie de la estatua */   /* mismo ancho y márgenes que la tarjeta de arriba */
   .hero-areas {
-    display: block; position: absolute; z-index: 2; top: clamp(6.5rem, 15svh, 8.5rem); right: clamp(2rem, 3.5vw, 3.25rem);
+    display: block; position: absolute; z-index: 2; top: 31%;   /* a la altura del hombro de la estatua */ right: clamp(2rem, 3.5vw, 3.25rem);
     width: 17.5rem; padding: 1.15rem 1.35rem 1.25rem;
   }
   .hero-areas-num { display: flex; align-items: baseline; gap: .3rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(8, 22, 41, .1); }
