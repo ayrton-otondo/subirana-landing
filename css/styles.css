@@ -546,11 +546,11 @@ main { display: flex; flex-direction: column; gap: var(--section-y); }
    Escritorio: cae desde arriba. Misma curva y tiempos que la referencia:
    entrada .5s, salida .4s, cubic-bezier(.32, .72, 0, 1); velo .25s / .4s. */
 :root { --sheet-ease: cubic-bezier(.32, .72, 0, 1); }
-html.sheet-lock { overflow: hidden; }
+html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el body (estable en iOS) */
 .sheet {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; color: var(--navy-900);
-}
+  margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; overflow: clip; color: var(--navy-900);
+}   /* clip: Safari no puede desplazar el modal al enfocar (era el rebote al abrir) */
 .sheet:not([open]) { display: none; }
 .sheet::backdrop { background: transparent; }
 .sheet-scrim {
@@ -561,14 +561,14 @@ html.sheet-lock { overflow: hidden; }
 .sheet.is-closing .sheet-scrim { animation: sheet-fade-out .4s ease forwards; }
 .sheet-panel {
   position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; flex-direction: column; max-height: 92vh; max-height: 92dvh;
+  display: flex; flex-direction: column; height: 92vh;   /* alto fijo en vh: no cambia cuando la barra del navegador aparece o se oculta */
   background: #fff; border-radius: 22px 22px 0 0; overflow: hidden;
   box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .5);
   animation: sheet-up .5s var(--sheet-ease) both;
-  transition: max-height .45s var(--sheet-ease), border-radius .45s var(--sheet-ease);
+  transition: height .45s var(--sheet-ease), border-radius .45s var(--sheet-ease);
 }
 /* Celular: al desplazar el contenido hacia arriba la hoja crece a pantalla completa */
-.sheet.is-expanded .sheet-panel { max-height: 100vh; max-height: 100dvh; border-radius: 0; }
+.sheet.is-expanded .sheet-panel { height: 100vh; height: 100dvh; border-radius: 0; }
 .sheet.is-expanded .sheet-close, .sheet.is-expanded .sheet-book { top: calc(30px + env(safe-area-inset-top, 0px)); }
 .sheet.is-expanded .sheet-grab { top: env(safe-area-inset-top, 0px); }
 .sheet.is-expanded .sheet-cover { padding-top: calc(38px + env(safe-area-inset-top, 0px)); }
@@ -634,7 +634,7 @@ html.sheet-lock { overflow: hidden; }
   .sheet[open] { display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
   .sheet-panel {
     position: relative; left: auto; right: auto; bottom: auto;
-    width: min(720px, 100%); max-height: 88vh;
+    width: min(720px, 100%); height: auto; max-height: 88vh;
     border-radius: 22px; box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .6);
     animation-name: sheet-drop; transition: none;
   }

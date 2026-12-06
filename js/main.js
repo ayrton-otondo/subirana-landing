@@ -340,6 +340,25 @@ const WHATSAPP_NUMBER = "";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var isPhone = window.matchMedia("(max-width: 47.99em)");
 
+  /* Bloqueo del fondo como en iOS: se fija el body en su posición y al cerrar se
+     vuelve exactamente al mismo punto (overflow:hidden en iOS hace saltar la página
+     y cambia el alto visible, lo que hacía rebotar la hoja). */
+  var lockedY = 0;
+  function lockPage() {
+    if (document.documentElement.classList.contains("sheet-lock")) return;
+    lockedY = window.scrollY;
+    document.documentElement.classList.add("sheet-lock");
+    var b = document.body.style;
+    b.position = "fixed"; b.top = -lockedY + "px"; b.left = "0"; b.right = "0"; b.width = "100%";
+  }
+  function unlockPage() {
+    if (!document.documentElement.classList.contains("sheet-lock")) return;
+    var b = document.body.style;
+    b.position = ""; b.top = ""; b.left = ""; b.right = ""; b.width = "";
+    window.scrollTo({ top: lockedY, behavior: "instant" });
+    document.documentElement.classList.remove("sheet-lock");
+  }
+
   function finishClose(sheet) {
     var panel = sheet.querySelector(".sheet-panel");
     sheet.classList.remove("is-closing", "is-expanded", "is-scrolled");
@@ -364,7 +383,9 @@ const WHATSAPP_NUMBER = "";
   document.querySelectorAll("dialog.sheet").forEach(function (sheet) {
     var panel = sheet.querySelector(".sheet-panel");
     sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeSheet(sheet); });
-    sheet.addEventListener("close", function () { document.documentElement.classList.remove("sheet-lock"); });
+    sheet.addEventListener("close", unlockPage);
+    // Respaldo para Safari antiguo: si el modal se desplaza al enfocar un botón, se vuelve a 0
+    sheet.addEventListener("scroll", function () { if (sheet.scrollTop) sheet.scrollTop = 0; });
     sheet.querySelectorAll("[data-sheet-close]").forEach(function (el) {
       el.addEventListener("click", function () { closeSheet(sheet); });
     });
@@ -428,10 +449,10 @@ const WHATSAPP_NUMBER = "";
     btn.setAttribute("aria-controls", sheet.id);
     btn.addEventListener("click", function () {
       sheet.classList.remove("is-closing");
-      document.documentElement.classList.add("sheet-lock");
-      sheet.showModal();
+      lockPage();
       sheet.querySelector(".sheet-body").scrollTop = 0;
-      sheet.querySelector(".sheet-close").focus();
+      sheet.showModal();
+      sheet.querySelector(".sheet-close").focus({ preventScroll: true });
     });
   });
 
