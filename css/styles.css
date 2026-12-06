@@ -1043,3 +1043,11 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 @media (max-width: 47.99em) {
   .is-short .hero-areas { display: none; }
 }
+
+/* Celular y tablet: el hero se pinta como una sola capa y sus tarjetas no conservan la
+   animación de entrada. En Safari de iPhone, una capa animada o enmascarada dentro de un
+   marco con bordes redondeados puede desfasarse del resto durante el scroll con inercia. */
+@media (max-width: 61.99em) {
+  .hero-frame { transform: translateZ(0); }
+  .hero-team, .hero-areas { animation: none; }
+}
