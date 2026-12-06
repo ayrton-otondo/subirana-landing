@@ -263,16 +263,16 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
 }
 
 
-.hero-team { width: auto; align-items: center; gap: .9rem; padding: 1rem 1.25rem; }   /* el ancho lo da el contenido: sin huecos */
-.hero-team-num { font: 800 3rem/.85 var(--font-display); letter-spacing: -.045em; color: var(--navy-900); }
+.hero-team { width: auto; align-items: center; gap: .9rem; padding: .7rem 1.25rem; }   /* el ancho lo da el contenido: sin huecos */
+.hero-team-num { font: 800 2.5rem/.85 var(--font-display); letter-spacing: -.045em; color: var(--navy-900); }
 .hero-team-side { min-width: 0; }
 .hero-team-label { font-size: .875rem; line-height: 1.25; font-weight: 600; color: var(--on-light-soft); white-space: nowrap; }
-.hero-team-row { margin-top: .5rem; display: flex; align-items: center; }
+.hero-team-row { margin-top: .35rem; display: flex; align-items: center; }
 .avatars { display: flex; }
-.avatars img, .avatars span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; }
+.avatars img, .avatars span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; }
 .avatars img { object-fit: cover; object-position: top; }
-.avatars > * + * { margin-left: -9px; }
-.avatars span { display: grid; place-items: center; background: var(--bronze); color: var(--navy-900); font-size: .75rem; font-weight: 700; }
+.avatars > * + * { margin-left: -8px; }
+.avatars span { display: grid; place-items: center; background: var(--bronze); color: var(--navy-900); font-size: .6875rem; font-weight: 700; }
 
 /* Celulares bajos: se resigna lo accesorio antes que el mensaje */
 @media (max-width: 47.99em) and (max-height: 760px) {
@@ -309,7 +309,7 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
 }
 @media (min-width: 75em) {
   .hero-statue { right: 6%; width: 52%; }   /* entre el texto y las tarjetas */
-  .hero-team { width: 17.5rem; padding: 1.15rem 1.35rem; gap: 1rem; }   /* mismo ancho y márgenes que la tarjeta de arriba */
+  .hero-team { width: 17.5rem; padding: .75rem 1.35rem; gap: 1rem; }   /* mismo ancho y márgenes que la tarjeta de arriba */
   .hero-areas {
     display: block; position: absolute; z-index: 2; top: clamp(6.5rem, 15svh, 8.5rem); right: clamp(2rem, 3.5vw, 3.25rem);
     width: 17.5rem; padding: 1.15rem 1.35rem 1.25rem;
