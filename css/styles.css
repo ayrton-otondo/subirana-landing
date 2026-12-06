@@ -585,10 +585,9 @@ html.sheet-lock { overflow: hidden; }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .2s var(--ease), top .45s var(--sheet-ease);
 }
-.sheet-close svg, .sheet-book svg { transition: transform .35s var(--ease); }
+.sheet-close svg { transition: transform .35s var(--ease); }
 .sheet-book { gap: .5rem; }
 .sheet-book:hover { transform: translateY(-1px); }
-.sheet-book:hover svg { transform: translate(2px, -2px); }
 .sheet-close:hover svg { transform: rotate(90deg); }
 .sheet-close:active, .sheet-book:active { transform: scale(.94); }
 .sheet-close { right: 12px; width: 44px; display: grid; place-items: center; border-radius: 50%; }
@@ -610,7 +609,7 @@ html.sheet-lock { overflow: hidden; }
   transition: padding-top .45s var(--sheet-ease);
   background: radial-gradient(120% 140% at 50% 0%, var(--navy-700) 0%, var(--navy-900) 70%);
 }
-.sheet-logo { width: 118px; height: auto; opacity: .95; }
+.sheet-logo { display: block; width: auto; height: 34px; opacity: .95; }   /* móvil: solo el monograma SA, para no quedar bajo los botones */
 .sheet-content { position: relative; padding: 0 clamp(1.25rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2rem); }
 .sheet-avatar { width: 96px; height: 96px; margin-top: -64px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5); position: relative; }
 .sheet-head { margin-top: 1rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
@@ -642,7 +641,7 @@ html.sheet-lock { overflow: hidden; }
   .sheet.is-closing .sheet-panel { animation-name: sheet-lift; }
   .sheet-grab { display: none; }
   .sheet-cover { height: 140px; align-items: center; justify-content: center; padding: 0; }
-  .sheet-logo { width: 150px; }
+  .sheet-logo { width: 150px; height: auto; }
   .sheet-close { top: 16px; right: 16px; }
   .sheet-book { top: 16px; right: 68px; }
 }
