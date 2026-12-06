@@ -462,4 +462,28 @@ const WHATSAPP_NUMBER = "";
     });
   });
 
+  /* ---- Por qué elegirnos (táctil): resalta el número más cercano al centro de la pantalla */
+  (function () {
+    var steps = document.querySelector(".steps");
+    if (!steps || window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var items = Array.prototype.slice.call(steps.querySelectorAll(".step"));
+    steps.classList.add("is-scrollspy");
+    var ticking = false, current = null;
+    function update() {
+      ticking = false;
+      var mid = window.innerHeight / 2, best = items[0], bestD = Infinity;
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bestD - 1) { bestD = d; best = el; }
+      });
+      if (best !== current) {
+        if (current) current.classList.remove("is-active");
+        best.classList.add("is-active"); current = best;
+      }
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+
 })();

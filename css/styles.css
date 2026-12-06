@@ -776,9 +776,16 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .step h3 { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.25; }
 .step p { max-width: 20rem; margin: .6rem auto 0; font-size: .9375rem; color: var(--on-light-soft); line-height: 1.55; }
 /* Resaltado: el primero por defecto; con el puntero, el que se señala */
-.step:first-child .step-num, .steps:hover .step:hover .step-num { color: var(--bronze); }
-.steps:hover .step:not(:hover) .step-num { color: #CBC8C2; }
-.step:hover .step-num span { transform: translateY(-.06em); }
+.step:first-child .step-num { color: var(--bronze); }
+@media (hover: hover) and (pointer: fine) {
+  .steps:hover .step:hover .step-num { color: var(--bronze); }
+  .steps:hover .step:not(:hover) .step-num { color: #CBC8C2; }
+  .step:hover .step-num span { transform: translateY(-.06em); }
+}
+/* Pantallas táctiles: tocar no marca nada; se resalta el número que pasa por el centro al desplazarse */
+.steps.is-scrollspy .step .step-num { color: #CBC8C2; }
+.steps.is-scrollspy .step.is-active .step-num { color: var(--bronze); }
+.steps.is-scrollspy .step.is-active .step-num span { transform: translateY(-.06em); }
 @media (min-width: 40em) { .steps { grid-template-columns: repeat(2, 1fr); gap: 3rem 1.5rem; } }
 @media (min-width: 64em) { .steps { grid-template-columns: repeat(4, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); } }
 
