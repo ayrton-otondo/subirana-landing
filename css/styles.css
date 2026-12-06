@@ -997,3 +997,18 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
   .hero-team .avatars > * + * { margin-left: -7px; }
   .hero-team .avatars span { font-size: .8125rem; }
 }
+
+/* Tarjeta "+20 años" en versión mini: arriba a la derecha de la estatua, junto a su
+   cabeza. Sin la lista de materias (va completa en "Sobre nosotros"). */
+@media (max-width: 47.99em) {
+  .hero-areas {
+    display: block; order: 1; position: relative; z-index: 2; align-self: flex-end;
+    margin-top: 1rem; padding: .55rem .9rem .6rem; border-radius: var(--r-md);
+  }
+  .hero-statue { order: 2; margin-top: -3.4rem; }
+  .hero-areas-label, .hero-areas-list { display: none; }
+  .hero-areas-num { display: flex; flex-direction: column; line-height: 1.1; }
+  .hero-areas-num strong { font: 800 1.375rem/1.05 var(--font-display); letter-spacing: -.02em; color: var(--navy-900); }
+  .hero-areas-num i { font-style: normal; color: var(--bronze); margin-right: .04em; }
+  .hero-areas-num span { font: 600 .75rem/1.2 var(--font-display); color: var(--on-light-soft); white-space: nowrap; }
+}
