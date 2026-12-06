@@ -118,7 +118,7 @@ const WHATSAPP_NUMBER = "";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
     var revealSel = [
-      ".section-head", ".areas > li", ".about-copy", ".about-stats > div",
+      ".section-head", ".areas > li", ".about-copy", ".about-panel",
       ".socios-head", ".partners > li", ".team-note",
       ".steps-title", ".steps > li",
       ".split-left", ".split-right",
