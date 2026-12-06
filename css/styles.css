@@ -943,6 +943,10 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .fab-wa { display: none; }
 @media (max-width: 61.99em) {
   .site-header { position: absolute; }
+  /* la cabecera ya no acompaña el scroll: se queda siempre clara, sin la barra azul */
+  .site-header.is-scrolled .header-inner::before { opacity: 0; }
+  .site-header.is-scrolled .brand .brand-on-dark { display: none; }
+  .site-header.is-scrolled .brand-on-light { display: block; }
   .btn-header-desk { display: none; }
   .header-inner { min-height: 56px; }
   .fab-nav { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
