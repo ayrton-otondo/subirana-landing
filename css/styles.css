@@ -315,9 +315,9 @@ html .reveal.is-visible { opacity: 1; translate: 0 0; }
     width: 17.5rem; padding: 1.15rem 1.35rem 1.25rem;
   }
   .hero-areas-num { display: flex; align-items: baseline; gap: .3rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(8, 22, 41, .1); }
-  .hero-areas-num strong { font: 800 .9375rem/1.25 var(--font-display); letter-spacing: -.01em; color: var(--navy-900); }   /* mismo tamaño que su texto */
+  .hero-areas-num strong { font: 800 1.4rem/1.2 var(--font-display); letter-spacing: -.015em; color: var(--navy-900); }   /* mismo tamaño que su texto; la línea llena el ancho de la tarjeta */
   .hero-areas-num i { font-style: normal; color: var(--bronze); margin-right: .04em; }
-  .hero-areas-num span { font: 700 .9375rem/1.25 var(--font-display); letter-spacing: -.01em;   /* misma fuente y tamaño que el 20 */ color: var(--on-light-soft); white-space: nowrap; }
+  .hero-areas-num span { font: 700 1.4rem/1.2 var(--font-display); letter-spacing: -.015em;   /* misma fuente y tamaño que el 20 */ color: var(--on-light-soft); white-space: nowrap; }
   .hero-areas-label { margin-top: 1rem; display: flex; align-items: center; justify-content: space-between;
     font-size: .6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bronze-ink); }
   .hero-areas-count { font: 600 .6875rem/1 var(--font-display); letter-spacing: .04em; color: var(--on-light-soft); }
