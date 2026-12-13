@@ -705,7 +705,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 
 /* ---- Dónde estamos: mapa ---------------------------------------------------- */
 /* Ubicación: marco blanco, mapa de Google a la izquierda que se funde en gris y tarjeta
-   de horario flotante a la derecha (estructura de kabero.org). Escala de grises.
+   de la oficina flotante a la derecha (estructura de kabero.org). Escala de grises.
    Si el entorno bloquea el mapa incrustado, JS muestra .map-static (imagen propia con pin,
    que cae en el 33,6 % / 50 % de la imagen; object-position mantiene ese punto al recortar). */
 .map { padding: .5rem; border-radius: var(--r-xl); background: #fff; box-shadow: 0 14px 36px 0 rgba(0, 0, 0, .14); }
@@ -747,18 +747,7 @@ html.sheet-lock { scroll-behavior: auto; }   /* el bloqueo lo hace JS fijando el
 .map-card-name { display: flex; align-items: center; gap: .6rem; }
 .map-ico { flex: none; color: #161616; }
 .map-card-title { white-space: nowrap; font-size: clamp(.9375rem, .85rem + .4vw, 1.0625rem); font-weight: 700; letter-spacing: -.01em; color: #161616; }
-.map-status { display: inline-flex; align-items: center; gap: .45rem; flex: none; padding: .35rem .7rem; border-radius: var(--pill); background: #F2F2F2; font-size: .75rem; font-weight: 600; color: #4A4A4A; white-space: nowrap; }
-.map-card dd span { white-space: nowrap; }
-.map-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9A9A9A; }
-.map-status.is-open { background: #161616; color: #fff; }
-.map-status.is-open::before { background: #fff; }
 .map-rule { width: 100%; height: 1px; margin: 0; border: 0; background: rgba(0, 0, 0, .12); }
-.map-rows { margin: 0; display: grid; }
-.map-rows div { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; font-size: .875rem; }
-.map-rows dt { color: #161616; }
-.map-rows dd { margin: 0; text-align: right; font-weight: 600; color: #161616; }
-.map-rows dd.is-closed { font-weight: 400; color: #4A4A4A; }
-.map-rows div.is-today dt, .map-rows div.is-today dd { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(0, 0, 0, .25); }
 .map-address { font-size: .875rem; line-height: 1.5; color: #4A4A4A; }
 .map-address span { display: block; font-weight: 600; color: #161616; }
 .map-link {

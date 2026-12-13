@@ -266,9 +266,8 @@ const WHATSAPP_NUMBER = "";
   }
 
   /* --- Ubicación ---------------------------------------------------------------
-     1) Si el entorno bloquea el mapa de Google (política de seguridad), muestra la imagen propia.
-     2) Estado "Abierto ahora / Cerrado ahora" con la hora de Bolivia.
-     PENDIENTE: HOURS son provisorios (copiados de kabero.org); deben coincidir con la tabla del HTML. */
+     Si el entorno bloquea el mapa de Google (política de seguridad), muestra la imagen propia.
+     El estudio no tiene horario de atención fijo: no se muestran horarios. */
   var mapEmbed = document.querySelector(".map-embed");
   var mapStatic = document.querySelector(".map-static");
   if (mapEmbed && mapStatic) {
@@ -283,35 +282,6 @@ const WHATSAPP_NUMBER = "";
     document.addEventListener("securitypolicyviolation", function (e) {
       if (/google\./.test(e.blockedURI || "") && mapEmbed.isConnected) useStatic();
     });
-  }
-
-  var HOURS = {
-    Mon: [["08:00", "16:00"]],
-    Tue: [["09:00", "13:00"], ["15:00", "19:00"]],
-    Wed: [["08:00", "16:00"]],
-    Thu: [["09:00", "13:00"], ["15:00", "19:00"]],
-    Fri: [["08:00", "16:00"]],
-    Sat: [["09:00", "13:00"]],
-    Sun: []
-  };
-  var statusEl = document.querySelector("[data-open-status]");
-  if (statusEl && window.Intl) {
-    var toMin = function (t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; };
-    var dayRows = document.querySelectorAll(".map-rows > div");
-    var order = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    var updateStatus = function () {
-      var parts = {};
-      new Intl.DateTimeFormat("en-US", { timeZone: "America/La_Paz", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })
-        .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
-      var now = (+parts.hour % 24) * 60 + +parts.minute;
-      var open = (HOURS[parts.weekday] || []).some(function (r) { return now >= toMin(r[0]) && now < toMin(r[1]); });
-      statusEl.textContent = open ? "Abierto ahora" : "Cerrado ahora";
-      statusEl.classList.toggle("is-open", open);
-      statusEl.hidden = false;
-      dayRows.forEach(function (row, i) { row.classList.toggle("is-today", order[i] === parts.weekday); });
-    };
-    updateStatus();
-    setInterval(updateStatus, 60000);
   }
 
   /* --- Materias: la tarjeta señalada se abre (escritorio ancho) ------------ */
